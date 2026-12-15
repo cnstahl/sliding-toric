@@ -1,0 +1,56 @@
+\documentclass[]{article}
+
+%opening
+\title{Sliding toric codes}
+\author{Charlie}
+
+\begin{document}
+
+\maketitle
+
+\section{The Hamiltonian}
+
+Consider three coupled toric codes,
+\begin{equation}
+	H = -J_X\sum_{i=1}^3 \sum_f B_f^i - J_Z\sum_{i=1}^3 \sum_v A_v^i - h\sum_e (Z_e^1Z_e^2 + Z_e^2Z_e^3 + Z_e^3Z_e^1),
+\end{equation}
+where $B = \prod X$ and $A = \prod Z$. I don't prefer this convention in general, but it's the better one for pictures.
+
+Note that the $h$ and $J_X$ terms compete. Consider the limit $h \gg J_X$ so that the composite anyons $m_1m_2$, $m_2m_3$, and $m_3m_1$ are condensed. This confines individual $e$ anyons but leaves the composite $e_1e_2e_3$ deconfined. We will call violations of the last terms ``flux.'' Note that flux terms can only be violated in pairs. Define type-1 flux as a simultaneous violation of $Z_e^1Z_e^2$ and $Z_e^1Z_e^3$. The resulting Hamiltonian is
+\begin{equation}
+	H = -J \sum_f B_f^1B_f^2B_f^3 - J\sum_{i=1}^3 \sum_v A_v^i - J\sum_e (Z_e^1Z_e^2 + Z_e^2Z_e^3 + Z_e^3Z_e^1)/2,
+\end{equation}
+where $J$ is now a single (rescaled) energy scale. The final factor of 2 ensures that a unit of flux costs a unit of energy. 
+
+Up to constants and rescaling, we can write the (classical part of the) Hamiltonian as
+\begin{equation}
+	H_\textrm{sim} = J\sum_i \sum_v \tilde{A}_v^i + J \sum_{i, e} F_e^i,
+\end{equation}
+where 
+\begin{equation}
+	\tilde{A}_v^i = \frac{1 - A_v^i}{2}
+\end{equation}
+and 
+\begin{equation}
+  F_e^1 = \frac{(1-Z^1Z^2)(1-Z^3Z^1)}{4} = \frac{1 - Z^1Z^2 + Z^2Z^3 - Z^3Z^1}{4},
+\end{equation}
+etc., so that each term in $H_\textrm{sim}$ is a projector. A violation of $A_v^i$ is an $e_i$ anyon on vertex $v$, and a violation of $F_e^i$ is type-$i$ flux on edge $e$. Furthermore, at most one $F_e^i$ can be excited at each edge simultaneously. 
+
+This Hamiltonian can live on any lattice, but let's consider a honeycomb lattice in order to have a 3-fold rotation symmetry. A triangular lattice would have the same symmetry but requires more types of dynamics terms.
+
+\section{The dynamics}
+
+There are lots of varieties ot dynamics to consider. First, let's just consider 2-part dynamics, consisting of ``slide'' steps and ``cool'' steps. In the future we might want to instead consider dynamics wrt a nonreciprocal local energy, which can absorb both the slide and the cool into one function.
+
+The first step slides anyons in their respective direction. Define $\hat{e}_1 = \hat{y}$ (up), $\hat{e}_2$ to be $2\pi/3$ past that (down-right) and $\hat{e}_3$ to be $2\pi/3$ further beyond that (down-left). Every edge has one vertex whose displacement from the edge center has negative scalar product with $\hat{e}_i$: call that the vertex in the 
+negative $\hat{e}_i$ direction even if it isn't exactly in that direction. One slide step consists of choosing an edge $e$, then applying $X_e^1$ if there is an $e_1$ anyon in the negative $\hat{e}_1$ direction, applying  $X_e^2$ if there is an $e_2$ anyon in the negative $\hat{e}_2$ direction, and applying $X_e^3$ if there is an $e_3$ anyon in the negative $\hat{e}_3$ direction. This slides $e_i$ anyons in the positive $\hat{e}_i$ direction, and also sometimes annihilates anyons. 
+
+In the ``cool'' step, apply zero-temperature Glauber dynamics with respect to $H_\textrm{sim}$. On every edge there are $8=2^3$ possible states, and the edge state affects the energy of that edge and the two vertices around it. One edge-cool step consists of choosing one edge and then choosing between the lowest-energy of those 8 states with equal probability. On every plaquette $f$ there are also 8 possible $B_f$ operators to apply (including the trivial one), and none of these affect the anyon configuration. One plaquette-cool step consists of choosing one plaquette randomly, and then choosing between the lowest-energy configurations that result from applying the various $B_f$ combinations, with equal probability. 
+
+The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges and $N_p=L^2$ plaquettes. One time step consists of $v N_e$ slide steps, $N_e$ spin-cool steps, and $N_p$ plaquette-cool steps, all interleaved.
+
+\section{Making the model self-dual}
+
+Notice that we don't have a mechanism to slide $m$ anyons as written. Instead, consider five copies of the toric code\dots
+
+\end{document}
