@@ -51,7 +51,7 @@ for a, ylab, title in ((ax[0], "P(annihilated)", "Success on the unbounded plane
     a.grid(color=GRID, lw=0.8)
     a.spines[["top", "right"]].set_visible(False)
 ax[2].legend(frameon=False, title="separation\n(bond lengths)", loc="center left", bbox_to_anchor=(1, 0.5))
-fig.suptitle("Sliding decoder, Sherlock sweep: %d+ trials per point (missing points still running)" % ntr,
+fig.suptitle("Sliding decoder, Sherlock sweep: %d+ trials per point" % ntr,
              x=0.01, ha="left")
 fig.tight_layout()
 fig.savefig(OUT, dpi=130)

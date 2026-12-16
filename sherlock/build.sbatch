@@ -1,5 +1,7 @@
 #!/bin/bash
 # Compile decode_pair_plane on a compute node and run a small smoke test.
+# The binary name can be changed with --export=ALL,BIN=<name>, so a rebuild does not
+# replace a binary that running jobs still call.
 #SBATCH --job-name=plane_build
 #SBATCH --partition=normal,vkhemani
 #SBATCH --time=00:15:00
@@ -10,5 +12,6 @@
 set -e
 cd "$HOME/sliding-toric"
 gcc --version | head -1
-gcc -O3 -std=gnu99 -o decode_pair_plane decode_pair_plane.c -lm
-./decode_pair_plane 0.75 4 50 5000 1 256 | awk '{n++; ok += ($1 == 0); t += $2} END {print "smoke test: annihilated", ok, "/", n, " mean T", t / n}'
+BIN=${BIN:-decode_pair_plane}
+gcc -O3 -std=gnu99 -o "$BIN" decode_pair_plane.c -lm
+./"$BIN" 0.75 4 50 5000 1 256 | awk '{n++; ok += ($1 == 0); t += $2} END {print "smoke test: annihilated", ok, "/", n, " mean T", t / n}'
