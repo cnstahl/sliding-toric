@@ -42,12 +42,25 @@ This Hamiltonian can live on any lattice, but let's consider a honeycomb lattice
 
 There are lots of varieties ot dynamics to consider. First, let's just consider 2-part dynamics, consisting of ``slide'' steps and ``cool'' steps. In the future we might want to instead consider dynamics wrt a nonreciprocal local energy, which can absorb both the slide and the cool into one function.
 
-The first step slides anyons in their respective direction. Define $\hat{e}_1 = \hat{y}$ (up), $\hat{e}_2$ to be $2\pi/3$ past that (down-right) and $\hat{e}_3$ to be $2\pi/3$ further beyond that (down-left). Every edge has one vertex whose displacement from the edge center has negative scalar product with $\hat{e}_i$: call that the vertex in the 
-negative $\hat{e}_i$ direction even if it isn't exactly in that direction. One slide step consists of choosing an edge $e$, then applying $X_e^1$ if there is an $e_1$ anyon in the negative $\hat{e}_1$ direction, applying  $X_e^2$ if there is an $e_2$ anyon in the negative $\hat{e}_2$ direction, and applying $X_e^3$ if there is an $e_3$ anyon in the negative $\hat{e}_3$ direction. This slides $e_i$ anyons in the positive $\hat{e}_i$ direction, and also sometimes annihilates anyons. 
+\subsection{The bare dynamics}
+
+The first step slides anyons and flux in their respective direction. Define $\hat{e}_1 = \hat{y}$ (up), $\hat{e}_2$ to be $2\pi/3$ past that (down-right) and $\hat{e}_3$ to be $2\pi/3$ further beyond that (down-left).  One anyon-slide step consists of choosing a single vertex and then sliding any anyons on that vertex in their respective directions. On the A sublattice there is a unique edge pointing in the $\hat{e}_i$ direction for each $i$, so the slide step applies $X_e^i$ to that edge. On the B sublattice there are two edges with positive overlap with $\hat{e}_i$; choose one of them randomly and apply $X_e^i$ there. This slides $e_i$ anyons in the positive $\hat{e}_i$ direction, and also sometimes annihilates anyons. 
+
+Each plaquette has two edges in the $-\hat{e}_i$ direction. A flux-slide step consists of choosing a plaquette at random, and then flipping all $X_e^i$ around the plaquette (applying $B_f^i$) if there is type-$i$ flux on the two edges in the $-\hat{e}_i$ direction, for each $i$. This is designed to push type-$i$ flux that is perpendicular to the $\hat{e}_i$ direction in the $+\hat{e}_i$ direction.
 
 In the ``cool'' step, apply zero-temperature Glauber dynamics with respect to $H_\textrm{sim}$. On every edge there are $8=2^3$ possible states, and the edge state affects the energy of that edge and the two vertices around it. One edge-cool step consists of choosing one edge and then choosing between the lowest-energy of those 8 states with equal probability. On every plaquette $f$ there are also 8 possible $B_f$ operators to apply (including the trivial one), and none of these affect the anyon configuration. One plaquette-cool step consists of choosing one plaquette randomly, and then choosing between the lowest-energy configurations that result from applying the various $B_f$ combinations, with equal probability. 
 
-The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges and $N_p=L^2$ plaquettes. One time step consists of $v N_e$ slide steps, $N_e$ spin-cool steps, and $N_p$ plaquette-cool steps, all interleaved.
+The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_p=L^2$ plaquettes. One time step consists of $v_a N_v$ anyon-slide steps, $v_f N_p$ flux-slide steps, $N_e$ spin-cool steps, and $N_p$ plaquette-cool steps, all interleaved.
+
+\subsection{The effective dynamics}
+
+Isolated anyons do not move at velocity $v_a$ because of lattice effects and because of the cooling, but we can calculate the effective velocity and confirm it numerically.
+
+Similarly, perpendicular flux moves at a velocity that we can calculate and confirm numerically.
+
+\section{Removing deconfined anyons}
+
+Individual anyons are confined and so would be removed by the cooling step at $v_a=v_f=0$. The sliding is designed to break a pair of deconfined anyons into confined pieces and then remove each of those pieces individually. 
 
 \section{Making the model self-dual}
 
