@@ -10,6 +10,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 L = int(sys.argv[1]) if len(sys.argv) > 1 else 32
 OUT = "img/decode_sweep_L%d.png" % L
@@ -80,5 +81,4 @@ n = int(np.nanmin(S[:, :, 4]))
 fig.suptitle("Sliding decoder, composite pair on a %dx%d torus  (%d+ trials per point)" % (L, L, n),
              x=0.01, ha="left")
 fig.tight_layout()
-fig.savefig(OUT, dpi=130)
-print("wrote", OUT)
+save(fig, OUT, dpi=130)

@@ -8,6 +8,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 from matplotlib.colors import LogNorm, TwoSlopeNorm
 
 INK, INK2, GRID, ORANGE = "#191919", "#666666", "#e6e6e6", "#d9622b"
@@ -47,7 +48,7 @@ def heat(ax, fn, norm, cmap, title, cbl, fmt="%.2f"):
     for y0, ls in [(-1, "--"), (1, ":")]: ax.axhline(y0, ls=ls, color=ORANGE, lw=2)
     ax.plot([0, 2.125], [0, -2.125], color=INK2, lw=0.8)        # v_f = 0
     ax.set_xlim(ext[:2]); ax.set_ylim(ext[2:])
-    ax.set_xlabel("anyon slide rate  v_a"); ax.set_ylabel("1.5 v_f − v_a")
+    ax.set_xlabel("anyon slide rate  $v_a^0$"); ax.set_ylabel("1.5 $v_f^0$ − $v_a^0$")
     ax.set_title(title, fontsize=10, loc="left")
     plt.colorbar(im, ax=ax, label=cbl, fraction=0.05)
 
@@ -81,10 +82,10 @@ for y in ys:
     ax.scatter(d, t, s=36, color=[col if q == 1 else "white" for q in p], edgecolors=col, zorder=3)
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("initial separation d (bond lengths)"); ax.set_ylabel("median T / d")
-ax.set_title("(c) v_a = %g: T/d vs d for each y (hollow: some trials did not annihilate)" % VA_C, fontsize=10, loc="left")
-ax.legend(title="1.5 v_f − v_a", frameon=False, fontsize=8, ncol=2, loc="upper left")
+ax.set_title("(c) $v_a^0$ = %g: T/d vs d for each y (hollow: some trials did not annihilate)" % VA_C, fontsize=10, loc="left")
+ax.legend(title="1.5 $v_f^0$ − $v_a^0$", frameon=False, fontsize=8, ncol=2, loc="upper left")
 ax.grid(color=GRID, lw=0.8, which="both"); ax.set_axisbelow(True)
-fig.suptitle("e1 pair, TWO-LOW flux rule, grid regular in v_a and 1.5 v_f − v_a.  Dashed: y = −1 (free anyon speed);  "
-             "dotted: y = +1 (chase speed).  Grey: fail; white: v_f ≤ 0.", fontsize=11)
+fig.suptitle("e1 pair, TWO-LOW flux rule, grid regular in $v_a^0$ and 1.5 $v_f^0$ − $v_a^0$.  Dashed: y = −1 (free anyon speed);  "
+             "dotted: y = +1 (chase speed).  Grey: fail; white: $v_f^0$ ≤ 0.", fontsize=11)
 fig.tight_layout()
-fig.savefig("img/e1push_2low_shear.png", dpi=140)
+save(fig, "e1push_2low_shear", dpi=140)

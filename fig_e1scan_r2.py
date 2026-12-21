@@ -3,6 +3,7 @@
 # data/e1scan_r2/va{va}_vf{vf}_s{sep}.txt, wmax 512, tmax 200 sep.
 import numpy as np
 import matplotlib.pyplot as plt
+from figsave import save
 VA = ["1", "1.25", "1.5", "2", "2.5", "3"]
 VF = ["1", "1.5", "2", "2.5", "3", "4", "6"]
 fig, axs = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
@@ -20,8 +21,8 @@ for a, s in zip(axs, (16, 32)):
             txt = f"{T[i,j]:.0f}" if not np.isnan(T[i, j]) else "×"
             a.text(j, i, txt, ha="center", va="center", fontsize=9, color="white" if P[i, j] > 0.6 else "0.2")
     a.set_xticks(range(len(VF)), VF); a.set_yticks(range(len(VA)), VA)
-    a.set_xlabel("$v_f$"); a.set_title(f"sep {s} (d = {1.5*s:.0f})")
-axs[0].set_ylabel("$v_a$")
+    a.set_xlabel("$v_f^0$"); a.set_title(f"sep {s} (d = {1.5*s:.0f})")
+axs[0].set_ylabel("$v_a^0$")
 fig.colorbar(im, ax=axs, label="fraction annihilated (8 trials)", shrink=0.9)
 fig.suptitle("lone e1 pair, two-low rule: numbers are mean decoding time; × = none annihilated (string runs away)", fontsize=11)
-fig.savefig("img/e1scan_r2.png", dpi=140, bbox_inches="tight")
+save(fig, "e1scan_r2", dpi=140, bbox_inches="tight")

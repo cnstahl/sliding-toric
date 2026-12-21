@@ -13,6 +13,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 OUT = "img/e1legs.png"
 VC = 1.0
@@ -45,8 +46,8 @@ for i, v in enumerate(vs):
     F = np.array([a[t == k, 2].mean() / 2 for k in tt])     # per anyon
     H = np.array([a[t == k, 4].mean() for k in tt])
     c = ramp(i, len(vs))
-    ax[0].plot(tt, F, color=c, lw=2, label="v_a = %g" % v)
-    ax[1].plot(tt, H, color=c, lw=2, label="v_a = %g" % v)
+    ax[0].plot(tt, F, color=c, lw=2, label="$v_a^0$ = %g" % v)
+    ax[1].plot(tt, H, color=c, lw=2, label="$v_a^0$ = %g" % v)
     late = tt >= tt[-1] / 2
     slopes["f"].append(np.polyfit(tt[late], F[late], 1)[0])
     slopes["h"].append(np.polyfit(tt[late], H[late], 1)[0])
@@ -55,7 +56,7 @@ for i, v in enumerate(vs):
         v, np.round(F[q], 1), np.round(H[q], 1), slopes["f"][-1], slopes["h"][-1], pred(v), 3 ** 0.5 / 2 * pred(v)))
 
 vv = np.linspace(min(vs), max(vs), 200)
-ax[2].plot(vv, pred(vv), "--", color=REF, lw=1.5, label="flux: v_a − 1")
+ax[2].plot(vv, pred(vv), "--", color=REF, lw=1.5, label="flux: $v_a^0$ − 1")
 ax[2].plot(vv, 3 ** 0.5 / 2 * pred(vv), ":", color=REF, lw=1.5, label="height: (√3/2) × that")
 ax[2].plot(vs, slopes["f"], "o", color=RAMP[6], ms=7, mec="white", mew=1.5, label="flux per anyon (measured)")
 ax[2].plot(vs, slopes["h"], "s", color="#f47230", ms=7, mec="white", mew=1.5, label="height (measured)")
@@ -68,7 +69,7 @@ ax[0].set_ylabel("flux edges off the seeded string, per anyon")
 ax[0].set_title("Leg flux vs time", loc="left")
 ax[1].set_ylabel("mean anyon height (bond lengths)")
 ax[1].set_title("Height above the seeded string vs time", loc="left")
-ax[2].set_xlabel("anyon slide rate  v_a")
+ax[2].set_xlabel("anyon slide rate  $v_a^0$")
 ax[2].set_ylabel("late-time growth rate (per sweep)")
 ax[2].set_title("Growth over the second half of the run", loc="left")
 for a in ax[:2]:
@@ -79,7 +80,6 @@ for a in ax:
     a.grid(color=GRID, lw=0.8)
     a.spines[["top", "right"]].set_visible(False)
 n = len(np.unique(data[vs[0]][:, 0]))
-fig.suptitle("e1 anyons on a long type-1 flux string (pair 1000 cells apart, %d runs per v_a)" % n, x=0.01, ha="left")
+fig.suptitle("e1 anyons on a long type-1 flux string (pair 1000 cells apart, %d runs per $v_a^0$)" % n, x=0.01, ha="left")
 fig.tight_layout()
-fig.savefig(OUT, dpi=130)
-print("wrote", OUT)
+save(fig, OUT, dpi=130)

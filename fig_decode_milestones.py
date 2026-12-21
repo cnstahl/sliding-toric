@@ -14,6 +14,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 SRC = "data/milestones"
 OUT = "img/decode_milestones.png"
@@ -112,5 +113,4 @@ n = min(x for x in (phases(a)[2] for a in data.values()) if x > 0)   # over poin
 fig.suptitle("Decoding milestones on the unbounded plane (annihilated trials, %d+ per point; components checked every 0.25 sweeps)" % n,
              x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.06, 1, 1))
-fig.savefig(OUT, dpi=130)
-print("wrote", OUT)
+save(fig, OUT, dpi=130)

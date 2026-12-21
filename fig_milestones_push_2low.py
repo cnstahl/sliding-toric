@@ -9,6 +9,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 NAMES = ["1  start → merge", "2  merged → split 1+2 types", "3  2-type piece breaks up", "4  last anyons annihilate"]
@@ -68,7 +69,7 @@ for r, p in enumerate(pts):
     a.set_ylim(max(0.3, M[M > 0].min() / 2), T.max() * 3)
     a.set_xlabel("initial separation d (bond lengths)")
     a.set_ylabel("mean duration (sweeps)")
-    a.set_title("v_a = %s, v_f = %s: phase durations (±1 s.e.; α fit over d ≥ 50)" % p, loc="left")
+    a.set_title("$v_a^0$ = %s, $v_f^0$ = %s: phase durations (±1 s.e.; α fit over d ≥ 50)" % p, loc="left")
     a.grid(color=GRID, lw=0.8, which="both")
     a.spines[["top", "right"]].set_visible(False)
     a.legend(frameon=False, loc="upper left", fontsize=9)
@@ -97,5 +98,4 @@ fig.legend(h, NAMES, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(
 fig.suptitle("e1e2e3 composite pair, TWO-LOW flux rule: decoding milestones (annihilated trials; components checked every 0.25 sweeps)",
              x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.04, 1, 0.98))
-fig.savefig("img/milestones_push_2low.png", dpi=130)
-print("wrote img/milestones_push_2low.png")
+save(fig, "milestones_push_2low", dpi=130)

@@ -11,6 +11,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 OUT = "img/decode_plane.png"
 ROOT3 = 3 ** 0.5
@@ -93,5 +94,4 @@ style(a)
 n = min(len(x) for x in plane.values())
 fig.suptitle("Sliding decoder on an unbounded plane  (%d trials per point, tmax 5000)" % n, x=0.01, ha="left")
 fig.tight_layout()
-fig.savefig(OUT, dpi=130)
-print("wrote", OUT)
+save(fig, OUT, dpi=130)

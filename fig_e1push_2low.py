@@ -9,6 +9,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 from matplotlib.colors import LogNorm, TwoSlopeNorm
 
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -71,7 +72,7 @@ def heat(ax, M, labels, norm, cmap, title, cbl):
     for y0, ls in [(-1, "--"), (1, ":")]:
         ax.axhline(y0, ls=ls, color=ORANGE, lw=2)
     ax.set_xlim(YE[0], YE[-1]); ax.set_ylim(YMIN, YMAX)
-    ax.set_xlabel("anyon slide rate  v_a"); ax.set_ylabel("1.5 v_f − v_a")
+    ax.set_xlabel("anyon slide rate  $v_a^0$"); ax.set_ylabel("1.5 $v_f^0$ − $v_a^0$")
     ax.set_title(title, fontsize=10, loc="left")
     plt.colorbar(pc, ax=ax, label=cbl, fraction=0.05)
 
@@ -108,8 +109,8 @@ for j, vf in enumerate(vfs):
     ax.scatter(d, y, s=40, color=[col if q == 1 else "white" for q in p], edgecolors=col, zorder=3)
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("initial separation d (bond lengths)"); ax.set_ylabel("median T / d")
-ax.set_title("(c) v_a = %g: T/d vs d (hollow: some trials did not annihilate)" % VA_C, fontsize=10, loc="left")
-ax.legend(title="v_f", frameon=False, fontsize=8, ncol=2, loc="upper left")
+ax.set_title("(c) $v_a^0$ = %g: T/d vs d (hollow: some trials did not annihilate)" % VA_C, fontsize=10, loc="left")
+ax.legend(title="$v_f^0$", frameon=False, fontsize=8, ncol=2, loc="upper left")
 ax.grid(color=GRID, lw=0.8, which="both"); ax.set_axisbelow(True)
 # (d) vertical extent
 M = np.full((len(vas), len(vfs)), np.nan); L = [[None] * len(vfs) for _ in vas]
@@ -120,7 +121,7 @@ for i, va in enumerate(vas):
         M[i, j] = r["h"]; L[i][j] = "%.2f" % r["h"]
 heat(axs[1, 1], M, L, LogNorm(0.03, 10), "Purples", "(d) median max extent along e1 / d at d = %g" % (DSEP * 128),
      "height / d")
-fig.suptitle("e1 pair, TWO-LOW flux rule, plotted against v_a and 1.5 v_f − v_a.  Dashed: 1.5 v_f = v_a − 1 (free anyon speed);  "
-             "dotted: 1.5 v_f = v_a + 1 (chase speed).  Window predicted between them.", fontsize=11)
+fig.suptitle("e1 pair, TWO-LOW flux rule, plotted against $v_a^0$ and 1.5 $v_f^0$ − $v_a^0$.  Dashed: 1.5 $v_f^0$ = $v_a^0$ − 1 (free anyon speed);  "
+             "dotted: 1.5 $v_f^0$ = $v_a^0$ + 1 (chase speed).  Window predicted between them.", fontsize=11)
 fig.tight_layout()
-fig.savefig("img/e1push_2low.png", dpi=140)
+save(fig, "e1push_2low", dpi=140)

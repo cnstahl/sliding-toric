@@ -2,6 +2,7 @@
 # both qualify, using disjoint edges of their low sides.  Report frame: e1 up, e2 330, e3 210.
 import numpy as np
 import matplotlib.pyplot as plt
+from figsave import save
 
 R, G, B = 0, 1, 2
 COL = {None: "0.82", R: "#d62728", G: "#2ca02c", B: "#1f77b4"}
@@ -88,6 +89,6 @@ for vec, c, lab, off in (((0, 1), R, r"$e_1$", (0.12, 0.05)), ((-np.sqrt(3) / 2,
 fig.text(0.5, 0.01, "red = e1 flux, blue = e3 flux, green = both (red+blue fuse to green); "
          "faint bands mark each colour's low side", ha="center", fontsize=10, color="0.3")
 fig.tight_layout(rect=(0, 0.04, 1, 1))
-fig.savefig("img/two_low_order.png", dpi=150)
+save(fig, "two_low_order", dpi=150)
 for st, t in panels:
     print(t.split("\n")[0], {k: (NAME[v] if v is not None else "-") for k, v in st.items() if k in EDGES})

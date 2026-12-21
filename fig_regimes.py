@@ -11,6 +11,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 OUT = "img/regimes.png"
 ROOT3 = 3 ** 0.5
@@ -137,5 +138,4 @@ ax[1, 1].legend(frameon=False, ncol=2, fontsize=8, loc="lower left")
 
 fig.suptitle("Probing the two regimes on the unbounded plane", x=0.01, ha="left")
 fig.tight_layout()
-fig.savefig(OUT, dpi=130)
-print("wrote", OUT)
+save(fig, OUT, dpi=130)

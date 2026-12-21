@@ -11,6 +11,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "data/plane2"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "img/decode_window.png"
@@ -55,5 +56,4 @@ ax[2].legend(frameon=False, title="separation\n(bond lengths)", loc="center left
 fig.suptitle("Sliding decoder, Sherlock sweep: %d+ trials per point" % ntr,
              x=0.01, ha="left")
 fig.tight_layout()
-fig.savefig(OUT, dpi=130)
-print("wrote", OUT)
+save(fig, OUT, dpi=130)

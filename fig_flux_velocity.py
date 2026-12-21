@@ -12,6 +12,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 from matplotlib.colors import LogNorm
 
 s3 = 3 ** .5
@@ -45,20 +46,20 @@ for vf in vfs:
     if d[-1, 1] - d[0, 1] > 400:
         p.annotate("%g" % vf, (d[-1, 0], d[-1, 1] - d[0, 1]), xytext=(4, 0), textcoords="offset points",
                    fontsize=8, color=INK2, va="center")
-p.text(805, 120, "v_f ≤ 0.25", fontsize=8, color=INK2, va="center")
+p.text(805, 120, "$v_f^0$ ≤ 0.25", fontsize=8, color=INK2, va="center")
 p.set_xlim(0, 880); p.set_ylim(0, 11500)
 p.set_xlabel("time (sweeps)"); p.set_ylabel("string displacement along e1 (bond lengths)")
-p.set_title("(a) honeycomb lattice, raw: each seed (4 per v_f), labelled by v_f", fontsize=10, loc="left")
+p.set_title("(a) honeycomb lattice, raw: each seed (4 per $v_f^0$), labelled by $v_f^0$", fontsize=10, loc="left")
 p.grid(color=GRID, lw=0.8, which="major"); p.set_axisbelow(True)
 
 x = np.linspace(0, 10.5, 50)
-q.plot(x, 3 * s3 / 4 * x, color=INK2, lw=1, ls="--", zorder=1, label=r"exact small-$v_f$ slope: $\frac{3\sqrt{3}}{4}\,v_f$")
+q.plot(x, 3 * s3 / 4 * x, color=INK2, lw=1, ls="--", zorder=1, label=r"exact small-$v_f^0$: $v_f = \frac{3\sqrt{3}}{4}\,v_f^0$")
 q.plot(cvf, cv, color=C2, lw=2, alpha=.55, label="1D chain Monte Carlo", zorder=2)
 q.errorbar(lat[:, 0], lat[:, 1], lat[:, 2], fmt="o", ms=6, color=C2, mec="white", mew=1,
            label="honeycomb lattice (late-time slope, ±1 s.e.)", zorder=3)
 q.set_xlim(0, 10.5); q.set_ylim(0, 14.5)
-q.set_xlabel(r"flux slide rate  $v_f$  (per plaquette per sweep)")
-q.set_ylabel("string velocity (bond lengths / sweep)")
+q.set_xlabel(r"flux slide rate  $v_f^0$  (per plaquette per sweep)")
+q.set_ylabel("string velocity $v_f$ (bond lengths / sweep)")
 q.set_title("(b) fitted velocity", fontsize=10, loc="left")
 q.legend(frameon=False, loc="upper left")
 q.grid(color=GRID, lw=0.8); q.set_axisbelow(True)
@@ -66,4 +67,4 @@ for ax in (p, q):
     for s in ("top", "right"): ax.spines[s].set_visible(False)
 fig.suptitle("Two-low rule: flux string perpendicular to $e_1$", fontsize=11, x=0.01, ha="left")
 fig.tight_layout()
-fig.savefig("img/flux_velocity.pdf"); fig.savefig("img/flux_velocity.png", dpi=150)
+save(fig, "flux_velocity", dpi=150)

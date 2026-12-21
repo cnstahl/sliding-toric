@@ -15,6 +15,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 BLUE, ORANGE = "#2370cd", "#d9622b"
@@ -44,28 +45,27 @@ for a, runs, vs, title, lab_min in ((ax[0], lead, vl, "(a) leading: lone e1 anyo
         h = [d[d[:, 1].round(0) == x, 4].mean() for x in ts]
         a.plot(ts, h, color=cm(v / 4), lw=2)
         if v >= lab_min and v in (0, 0.5, 1, 1.25, 1.5, 2, 3, 4):
-            a.annotate("v_a = %g" % v, (ts[-1], h[-1]), xytext=(4, 0), textcoords="offset points",
+            a.annotate("$v_a^0$ = %g" % v, (ts[-1], h[-1]), xytext=(4, 0), textcoords="offset points",
                        fontsize=8, color=INK2, va="center")
     a.set_xlim(0, ts[-1] * 1.2)
     a.set_xlabel("time (sweeps)"); a.set_ylabel("mean height of the e1 anyon (bond lengths)")
-    a.set_title(title + ", 20 trials per v_a", loc="left", fontsize=10)
+    a.set_title(title + ", 20 trials per $v_a^0$", loc="left", fontsize=10)
     a.grid(color=GRID, lw=0.8); a.spines[["top", "right"]].set_visible(False)
-ax[0].text(2030, -40, "v_a ≤ 1.1", fontsize=8, color=INK2, va="top", ha="left")
+ax[0].text(2030, -40, "$v_a^0$ ≤ 1.1", fontsize=8, color=INK2, va="top", ha="left")
 
 b = ax[2]
 x = np.linspace(0, 4.1, 400)
-b.plot(x, S3 / 2 * (x + 1), color=ORANGE, lw=1.5, alpha=.7, label="trailing theory: (√3/2)(v_a + 1)")
-b.plot(x, S3 / 2 * np.maximum(x - 1, 0), color=BLUE, lw=1.5, alpha=.7, label="leading theory: (√3/2)(v_a − 1),  v_c = 1")
+b.plot(x, S3 / 2 * (x + 1), color=ORANGE, lw=1.5, alpha=.7, label=r"trailing theory: $v_a^+ = \frac{\sqrt{3}}{2}(v_a^0 + 1)$")
+b.plot(x, S3 / 2 * np.maximum(x - 1, 0), color=BLUE, lw=1.5, alpha=.7, label=r"leading theory: $v_a^- = \frac{\sqrt{3}}{2}(v_a^0 - 1)$")
 b.errorbar(vt, rt[:, 0], yerr=rt[:, 1], fmt="s", ms=7, mfc=ORANGE, mec="white", mew=1.2, ecolor=ORANGE,
            label="trailing, simulation")
 b.errorbar(vl, rl[:, 0], yerr=rl[:, 1], fmt="o", ms=7, mfc=BLUE, mec="white", mew=1.2, ecolor=BLUE,
            label="leading, simulation")
-b.set_xlabel("anyon slide rate  v_a  (per vertex per sweep)")
-b.set_ylabel("anyon velocity along e1 (bond lengths per sweep)")
+b.set_xlabel("anyon slide rate  $v_a^0$  (per vertex per sweep)")
+b.set_ylabel("anyon velocity $v_a^\\pm$ along $e_1$ (bond lengths per sweep)")
 b.set_title("(c) effective velocity (late-time slope, ±1 s.e.)", loc="left", fontsize=10)
 b.set_xlim(0, 4.2); b.set_ylim(0, 4.6)
 b.grid(color=GRID, lw=0.8); b.spines[["top", "right"]].set_visible(False)
 b.legend(frameon=False, loc="upper left", fontsize=9)
 fig.tight_layout()
-fig.savefig("img/lone_e1.pdf"); fig.savefig("img/lone_e1.png", dpi=140)
-print("wrote img/lone_e1.pdf/.png")
+save(fig, "lone_e1", dpi=140)

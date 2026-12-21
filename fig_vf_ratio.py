@@ -12,6 +12,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 s3 = 3 ** .5
 INK, INK2, GRID, REF = "#191919", "#666666", "#e6e6e6", "#8a8a8a"
@@ -80,5 +81,4 @@ ax.legend(frameon=False, fontsize=8.5, loc="lower left", bbox_to_anchor=(0, 0.3)
 ax.grid(color=GRID, lw=0.8); ax.set_axisbelow(True)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 fig.tight_layout()
-fig.savefig("img/vf_ratio.png", dpi=150)
-print("wrote img/vf_ratio.png")
+save(fig, "vf_ratio", dpi=150)

@@ -11,6 +11,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from figsave import save
 
 OUT = "img/e1pair_Td.png"
 VMAX = 1.5
@@ -82,5 +83,4 @@ for a in ax:
 fig.suptitle("e1 pair joined by flux: time per unit separation (100 trials per point; hollow = some trials did not annihilate)",
              x=0.01, ha="left")
 fig.tight_layout()
-fig.savefig(OUT, dpi=130)
-print("wrote", OUT)
+save(fig, OUT, dpi=130)
