@@ -3,7 +3,8 @@
 # working window.  Averages are over trials that annihilated (outcome 0); the
 # fraction that did is printed next to the figure's data in the console.
 # Space = largest extent of the touched region, max(width, height) cells, converted
-# to bond lengths (one cell step is sqrt(3) bond lengths).
+# to bond lengths (d = 1.5 sep for the armchair seed string of report e62359a; the extent is
+# the larger of span_e1 and span_perp when present, else the cell-axis span times sqrt3).
 
 import glob
 import re
@@ -15,8 +16,9 @@ import matplotlib.pyplot as plt
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "data/plane"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "img/decode_scaling.png"
-VS = [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else [0.7, 0.75, 0.8, 0.9]
+VS = [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else [1.0, 1.05, 1.1, 1.2]
 ROOT3 = 3 ** 0.5
+DSEP = 1.5   # bond lengths per unit of sep: armchair seed string perpendicular to e1 (report e62359a)
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 INK, INK2, GRID, REF = "#191919", "#666666", "#e6e6e6", "#8a8a8a"
 
@@ -35,23 +37,24 @@ for c, v in zip(SERIES, VS):
     ss = sorted(s for vv, s in data if vv == v)
     if not ss:
         continue
-    d = np.array(ss) * ROOT3
+    d = np.array(ss) * DSEP
     T, Te, X, Xe = [], [], [], []
     for s in ss:
         a = data[v, s]
         ok = a[a[:, 0] == 0]
-        t, x = ok[:, 1], np.maximum(ok[:, 2], ok[:, 3]) * ROOT3
+        t = ok[:, 1]
+        x = np.maximum(ok[:, 5], ok[:, 6]) if ok.shape[1] >= 7 else np.maximum(ok[:, 2], ok[:, 3]) * ROOT3
         T.append(t.mean()); Te.append(t.std() / len(t) ** 0.5)
         X.append(x.mean()); Xe.append(x.std() / len(x) ** 0.5)
         print("v=%-5g d=%5.1f  P(annihilated)=%.3f  <T>=%8.1f  <span>=%6.1f" %
-              (v, s * ROOT3, (a[:, 0] == 0).mean(), t.mean(), x.mean()))
+              (v, s * DSEP, (a[:, 0] == 0).mean(), t.mean(), x.mean()))
     for a, y, e in ((ax[0], T, Te), (ax[1], X, Xe)):
         a.errorbar(d, y, yerr=e, fmt="-o", color=c, lw=2, ms=6, mec="white", mew=1.5,
-                   capsize=0, label="v = %g" % v)
+                   capsize=0, label="v_a = %g" % v)
 
-# guide lines through the v=0.75 data (or the first velocity) at the largest separation
-dmax = max(s for _, s in data) * ROOT3
-dmin = min(s for _, s in data) * ROOT3
+# guide lines through the first velocity's data at the largest separation
+dmax = max(s for _, s in data) * DSEP
+dmin = min(s for _, s in data) * DSEP
 dd = np.logspace(np.log10(0.8 * dmin), np.log10(1.2 * dmax), 50)
 for a, p, lab in ((ax[0], 2, "∝ d²"), (ax[1], 1, "∝ d")):
     lines = [l for l in a.get_lines() if len(l.get_xdata())]

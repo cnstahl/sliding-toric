@@ -29,7 +29,7 @@ d = np.load(SRC)
 frames, fluxframes, xy, mid, counts = (d["frames"], d["fluxframes"], d["xy"],
                                        d["mid"], d["counts"])
 LX, LY, NV, NE = int(d["LX"]), int(d["LY"]), int(d["NV"]), int(d["NE"])
-WX, WY = 3 ** 0.5 * LX, 1.5 * LY        # periods of the torus in bond lengths
+WX, WY = float(d["WX"]), float(d["WY"])   # periods of the drawn torus in bond lengths
 
 # left panel: the whole torus, fixed
 sfull = HEIGHT / WY

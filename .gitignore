@@ -8,10 +8,18 @@ __pycache__/
 venv/
 .venv/
 
-# Simulation output (regenerate with sim_*.py)
-data/
+# Simulation output: data/ is committed; raw Sherlock chunks are re-fetched by sherlock/fetch_2low.sh
+data/raw_*/
 *.npz
 *.npy
+!data/composite_pair.npz
+
+# Compiled binaries
+decode_pair
+decode_pair_plane*
+!decode_pair_plane.c
+rotated
+analysis/chain2_mc
 
 # LaTeX build artifacts
 *.aux

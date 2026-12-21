@@ -6,7 +6,8 @@
 import random
 
 LX, LY = 12, 12           # unit cells
-VELOCITY = 1.0            # v: slide steps per edge-cool step
+VELOCITY = 1.0            # v_a: anyon-slide steps per vertex per sweep
+VF = 0.0                  # v_f: flux-slide steps per plaquette per sweep
 INIT_FLIP = 0.1           # prob. a spin starts at -1; sets the initial anyon density
 STEPS = 40
 PRINT_EVERY = 2
@@ -32,6 +33,11 @@ for x in range(LX):
             sb[e], bt[e] = 3 * e, b
             ea[e], eb[e] = 6 * c, 3 * (2 * cell(x + dx, y + dy) + 1)
 
+vedge = [[0, 0, 0] for _ in range(NV)]   # vedge[w][b]: the bond-b edge at vertex w
+for e in range(NE):
+    vedge[ea[e] // 3][bt[e]] = e
+    vedge[eb[e] // 3][bt[e]] = e
+
 pbase = []
 for x in range(LX):
     for y in range(LY):
@@ -52,18 +58,38 @@ drift = [0.0, 0.0, 0.0]   # displacement along e_i from slide moves that did not
 randrange = random.randrange
 rnd = random.random
 
-# apply X_e^i wherever the vertex upstream of e in the -e_i direction holds an e_i
+# anyon-slide (report e62359a): pick a vertex and move every e_i on it one step over the
+# unique edge with positive overlap with e_i.  The report's lattice (horizontal edges,
+# e1 up) is this cell frame rotated by +90 degrees: e1 = +x here, so A vertices (2c) use
+# bond (i+1)%3 and B vertices bond (i+2)%3.
 def slide_step():
-    e = randrange(NE)
-    b, a0, b0, s0 = bt[e], ea[e], eb[e], sb[e]
+    w = randrange(NV)
+    q = [charge[3 * w + i] for i in range(3)]
     for i in range(3):
-        up, down = (a0, b0) if b == i else (b0, a0)
-        if charge[up + i]:
-            if not charge[down + i]:
-                drift[i] += 1.0 if b == i else 0.5
-            spin[s0 + i] ^= 1
-            charge[a0 + i] ^= 1
-            charge[b0 + i] ^= 1
+        if not q[i]:
+            continue
+        b = (i + 1) % 3 if w % 2 == 0 else (i + 2) % 3
+        e = vedge[w][b]
+        s0, a0, b0 = sb[e], ea[e], eb[e]
+        if not charge[(b0 if w % 2 == 0 else a0) + i]:
+            drift[i] += 0.8660254037844386   # every step is at 30 degrees to e_i
+        spin[s0 + i] ^= 1
+        charge[a0 + i] ^= 1
+        charge[b0 + i] ^= 1
+
+# flux-slide (report): on one hexagon, for each i, apply B_f^i if all three edges on its
+# -e_i side carry type-i flux.  In pbase order (k0 left vertical, k1 lower-left, k2
+# upper-left, k3 upper-right, k4 right vertical, k5 lower-right, cell frame where e1 = +x)
+# the sides are -e1 {0,1,2}, -e2 {2,3,4}, -e3 {1,4,5}; at most one colour can qualify.
+FSIDE = ((0, 1, 2), (2, 3, 4), (1, 4, 5))
+FTYPE = [0, 3, 2, 1, 1, 2, 3, 0]
+def flux_slide_step():
+    pb = pbase[randrange(NP)]
+    keys = [spin[b0] << 2 | spin[b0 + 1] << 1 | spin[b0 + 2] for b0 in pb]
+    for i in range(3):
+        if all(FTYPE[keys[k]] == i + 1 for k in FSIDE[i]):
+            for b0 in pb:
+                spin[b0 + i] ^= 1
 
 # T=0 Glauber over the 8 states of one edge: its flux plus the anyons at its two vertices
 def edge_cool_step():
@@ -127,7 +153,7 @@ print("# velocity %.2f, interleaved slide / edge-cool / plaquette-cool" % VELOCI
 print("#%5s %7s %7s %7s %7s %7s %7s %7s %7s"
       % ("t", "n1", "n2", "n3", "n123", "flux", "v1", "v2", "v3"))
 
-slide_acc = plaq_acc = 0.0
+slide_acc = plaq_acc = flux_acc = 0.0
 PLAQ_RATE = NP / NE
 last, nsum = list(drift), [0.0, 0.0, 0.0]
 for t in range(STEPS + 1):
@@ -139,11 +165,15 @@ for t in range(STEPS + 1):
         print(" %5d %7d %7d %7d %7d %7d %7.3f %7.3f %7.3f" % (t, n[0], n[1], n[2], ncomp, f, *v))
         last, nsum = list(drift), [0.0, 0.0, 0.0]
     for _ in range(NE):
-        slide_acc += VELOCITY
+        slide_acc += VELOCITY * NV / NE
         while slide_acc >= 1.0:
             slide_step()
             slide_acc -= 1.0
         edge_cool_step()
+        flux_acc += VF * PLAQ_RATE
+        while flux_acc >= 1.0:
+            flux_slide_step()
+            flux_acc -= 1.0
         plaq_acc += PLAQ_RATE
         while plaq_acc >= 1.0:
             plaq_cool_step()

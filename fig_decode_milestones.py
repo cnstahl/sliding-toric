@@ -17,8 +17,9 @@ import matplotlib.pyplot as plt
 
 SRC = "data/milestones"
 OUT = "img/decode_milestones.png"
-VMAIN = float(sys.argv[1]) if len(sys.argv) > 1 else 0.725
+VMAIN = float(sys.argv[1]) if len(sys.argv) > 1 else 1.1
 ROOT3 = 3 ** 0.5
+DSEP = 1.5   # bond lengths per unit of sep: armchair seed string perpendicular to e1 (report e62359a)
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 NAMES = ["1  start → merge", "2  merged → split 1+2 types", "3  2-type piece breaks up", "4  last anyons annihilate"]
 INK, INK2, GRID, REF = "#191919", "#666666", "#e6e6e6", "#8a8a8a"
@@ -45,7 +46,7 @@ for v in vs:
         P, sk, n = phases(a)
         m = P.mean(axis=0)
         print("v=%-5g d=%5.1f  n=%3d/%3d  skipM2=%.2f  mean phases %s  share %s" % (
-            v, s * ROOT3, n, len(a), sk, np.round(m, 0), np.round(m / m.sum(), 2)))
+            v, s * DSEP, n, len(a), sk, np.round(m, 0), np.round(m / m.sum(), 2)))
 
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK,
                      "xtick.color": INK2, "ytick.color": INK2, "text.color": INK})
@@ -64,15 +65,15 @@ for k in range(4):
             ax[0].text(i, bottom[i] + share[i, k] / 2, "%.0f%%" % (100 * share[i, k]), ha="center",
                        va="center", fontsize=8, color="white" if k in (0, 2) else INK)
     bottom += share[:, k]
-ax[0].set_xticks(x, ["%.0f" % (s * ROOT3) for s in ss])
+ax[0].set_xticks(x, ["%.0f" % (s * DSEP) for s in ss])
 ax[0].set_xlabel("initial separation d (bond lengths)")
 ax[0].set_ylabel("share of mean decoding time")
-ax[0].set_title("v = %g: where the time goes" % VMAIN, loc="left")
+ax[0].set_title("v_a = %g: where the time goes" % VMAIN, loc="left")
 ax[0].set_ylim(0, 1)
 ax[0].spines[["top", "right"]].set_visible(False)
 
 # middle: mean duration of each phase vs d, v = VMAIN
-d = np.array(ss) * ROOT3
+d = np.array(ss) * DSEP
 for k in range(4):
     E = [phases(data[VMAIN, s])[0][:, k] for s in ss]
     ax[1].errorbar(d, [e.mean() for e in E], yerr=[e.std() / len(e) ** 0.5 for e in E], fmt="-o",
@@ -86,7 +87,7 @@ ax[1].set_xscale("log")
 ax[1].set_yscale("log")
 ax[1].set_xlabel("initial separation d (bond lengths)")
 ax[1].set_ylabel("mean phase duration (sweeps)")
-ax[1].set_title("v = %g: phase durations (±1 s.e.)" % VMAIN, loc="left")
+ax[1].set_title("v_a = %g: phase durations (±1 s.e.)" % VMAIN, loc="left")
 ax[1].grid(color=GRID, lw=0.8, which="both")
 ax[1].spines[["top", "right"]].set_visible(False)
 
@@ -94,8 +95,8 @@ ax[1].spines[["top", "right"]].set_visible(False)
 for c, v, mk in zip(["#6a4ce2", "#257de0", "#ec4647"], vs, ["s", "o", "^"]):
     sv = sorted(t for vv, t in data if vv == v)
     Mv = np.array([phases(data[v, s])[0].mean(axis=0) for s in sv])
-    ax[2].plot(np.array(sv) * ROOT3, Mv[:, 0] / Mv.sum(axis=1), "-" + mk, color=c, lw=2, ms=6,
-               mec="white", mew=1.2, label="v = %g" % v)
+    ax[2].plot(np.array(sv) * DSEP, Mv[:, 0] / Mv.sum(axis=1), "-" + mk, color=c, lw=2, ms=6,
+               mec="white", mew=1.2, label="v_a = %g" % v)
 ax[2].set_xscale("log")
 ax[2].set_ylim(0, 1)
 ax[2].set_xlabel("initial separation d (bond lengths)")
@@ -103,11 +104,11 @@ ax[2].set_ylabel("phase 1 share of mean time")
 ax[2].set_title("Start → merge share, by velocity", loc="left")
 ax[2].grid(color=GRID, lw=0.8, which="both")
 ax[2].spines[["top", "right"]].set_visible(False)
-ax[2].legend(frameon=False, loc="lower right")
+ax[2].legend(frameon=False, loc="upper right")
 
 h, l = ax[0].get_legend_handles_labels()
 fig.legend(h, l, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.01))
-n = min(phases(a)[2] for a in data.values())
+n = min(x for x in (phases(a)[2] for a in data.values()) if x > 0)   # over points that are plotted
 fig.suptitle("Decoding milestones on the unbounded plane (annihilated trials, %d+ per point; components checked every 0.25 sweeps)" % n,
              x=0.01, ha="left")
 fig.tight_layout(rect=(0, 0.06, 1, 1))

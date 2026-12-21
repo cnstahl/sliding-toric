@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 
 OUT = "img/decode_plane.png"
 ROOT3 = 3 ** 0.5
+DSEP = 1.5   # bond lengths per unit of sep: armchair seed string perpendicular to e1 (report e62359a)
 WS = [32, 64, 128, 256]
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]   # categorical slots 1-4
 SEQ = matplotlib.colors.LinearSegmentedColormap.from_list(
@@ -53,9 +54,9 @@ for a, s in ((ax[0, 0], 4), (ax[0, 1], 10)):
     a.plot(tv, [(torus[v, s][:, 0] == 0).mean() for v in tv], "--", color=REF, lw=1.5,
            label="torus L = 32")
     a.set_ylim(-0.02, 1.02)
-    a.set_xlabel("velocity v")
+    a.set_xlabel("anyon slide rate  v_a")
     a.set_ylabel("P(success)")
-    a.set_title("initial separation %.1f bond lengths" % (s * ROOT3), loc="left")
+    a.set_title("initial separation %.1f bond lengths" % (s * DSEP), loc="left")
     style(a)
 ax[0, 1].legend(frameon=False, title="plane, success if", loc="center left", bbox_to_anchor=(1, 0.5))
 
@@ -64,8 +65,8 @@ Z = np.array([[p_succ(plane[v, s], 256) for s in ss] for v in vs])
 a = ax[1, 0]
 im = a.imshow(Z.T, origin="lower", aspect="auto", cmap=SEQ, vmin=0, vmax=1)
 a.set_xticks(range(len(vs)), ["%g" % v for v in vs], rotation=60)
-a.set_yticks(range(len(ss)), ["%.1f" % (s * ROOT3) for s in ss])
-a.set_xlabel("velocity v")
+a.set_yticks(range(len(ss)), ["%.1f" % (s * DSEP) for s in ss])
+a.set_xlabel("anyon slide rate  v_a")
 a.set_ylabel("initial separation (bond lengths)")
 a.set_title("plane: P(annihilate before span reaches 256)", loc="left")
 for i in range(len(vs)):
@@ -81,9 +82,9 @@ for c, s in zip(SERIES, (1, 4, 8, 14)):
         x = plane[v, s]
         ok = x[x[:, 0] == 0, 1]
         med.append(np.median(ok) if len(ok) else np.nan)
-    a.plot(vs, med, "-o", color=c, lw=2, ms=6, mec="white", mew=1.5, label="d = %.1f" % (s * ROOT3))
+    a.plot(vs, med, "-o", color=c, lw=2, ms=6, mec="white", mew=1.5, label="d = %.1f" % (s * DSEP))
 a.set_yscale("log")
-a.set_xlabel("velocity v")
+a.set_xlabel("anyon slide rate  v_a")
 a.set_ylabel("median time to annihilation")
 a.set_title("plane, annihilated trials only; time in sweeps", loc="left", color=INK2, fontsize=9)
 a.legend(frameon=False, title="separation", loc="center left", bbox_to_anchor=(1, 0.5))

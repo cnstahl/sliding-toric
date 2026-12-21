@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 SRC = sys.argv[1] if len(sys.argv) > 1 else "data/plane2"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "img/decode_window.png"
 ROOT3 = 3 ** 0.5
+DSEP = 1.5   # bond lengths per unit of sep: armchair seed string perpendicular to e1 (report e62359a)
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
@@ -34,7 +35,7 @@ for c, s in zip(SERIES, ss):
     p = np.array([(data[v, s][:, 0] == 0).mean() for v in vs])
     n = np.array([len(data[v, s]) for v in vs])
     e = np.sqrt(np.maximum(p * (1 - p), 1 / n) / n)
-    lab = "d = %.1f" % (s * ROOT3)
+    lab = "d = %.1f" % (s * DSEP)
     ax[0].errorbar(vs, p, yerr=e, fmt="-o", color=c, lw=2, ms=6, mec="white", mew=1.5, label=lab)
     ax[1].plot(vs, [(data[v, s][:, 0] == 2).mean() for v in vs], "-o", color=c, lw=2, ms=5,
                mec="white", mew=1.2, label=lab)
@@ -44,7 +45,7 @@ for c, s in zip(SERIES, ss):
 for a, ylab, title in ((ax[0], "P(annihilated)", "Success on the unbounded plane"),
                        (ax[1], "P(timeout)", "Too slow: not annihilated by t = 50 000"),
                        (ax[2], "P(escape)", "Too fast: span exceeded 2048 cells")):
-    a.set_xlabel("velocity v")
+    a.set_xlabel("anyon slide rate  v_a")
     a.set_ylabel(ylab)
     a.set_ylim(-0.02, 1.02)
     a.set_title(title, loc="left")

@@ -1,0 +1,90 @@
+# Two-low e1push on a grid regular in x = v_a, y = 1.5 v_f - v_a (Sherlock e1push_2low_shear.sbatch).
+# data/e1push_2low_shear/va{va}_y{y}_s{sep}.txt: outcome time width height peak span_e1 span_perp;
+# init 2 (e1 pair, transverse string), tmax = 50 sep, wmax 1024, d = 1.5 sep bond lengths.
+# Predicted window: -1 < y < 1 (lower: free anyon speed (sqrt3/2)(v_a-1) = string speed ~1.30 v_f;
+# upper: chase speed (sqrt3/2)(v_a+1)).  Usage: python3 fig_e1push_2low_shear.py [v_a for panel c]
+import glob, re, sys
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import LogNorm, TwoSlopeNorm
+
+INK, INK2, GRID, ORANGE = "#191919", "#666666", "#e6e6e6", "#d9622b"
+plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK,
+                     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK})
+DSEP = 1.5
+WANT = {16: 100, 32: 100, 64: 100, 128: 50, 256: 20}
+R = {}
+for f in glob.glob("data/e1push_2low_shear/va*_y*_s*.txt"):
+    va, y, s = re.findall(r"va([-\d.]+)_y([-\d.]+)_s(\d+)\.txt", f)[0]
+    a = np.loadtxt(f, ndmin=2); s = int(s)
+    if len(a) < WANT[s]: continue
+    ok = a[:, 0] == 0
+    R[(float(va), float(y), s)] = dict(p=ok.mean(), T=np.median(np.where(ok, a[:, 1], np.inf)),
+                                       d=DSEP * s, h=np.median(a[:, 5]) / (DSEP * s))
+vas = np.arange(17) / 4; ys = np.arange(-8, 9) / 4
+
+def alpha(va, y):
+    pts = [(np.log(R[(va, y, s)]["d"]), np.log(R[(va, y, s)]["T"])) for s in (64, 128, 256)
+           if (va, y, s) in R and np.isfinite(R[(va, y, s)]["T"])]
+    return np.polyfit(*zip(*pts), 1)[0] if len(pts) == 3 else np.nan
+
+def heat(ax, fn, norm, cmap, title, cbl, fmt="%.2f"):
+    M = np.full((len(ys), len(vas)), np.nan); has = np.zeros_like(M, bool)
+    for i, y in enumerate(ys):
+        for j, va in enumerate(vas):
+            if va + y <= 0: continue
+            v = fn(va, y)
+            if v is None: continue
+            has[i, j] = True; M[i, j] = v[0]
+            dark = np.isfinite(v[0]) and cmap != "RdBu_r" and norm(v[0]) > 0.6
+            ax.text(va, y, v[1], ha="center", va="center", fontsize=5.5, color="white" if dark else INK)
+    G = np.where(has & ~np.isfinite(M), 1.0, np.nan)
+    ext = (vas[0] - .125, vas[-1] + .125, ys[0] - .125, ys[-1] + .125)
+    ax.imshow(G, origin="lower", extent=ext, cmap="Greys", vmin=0, vmax=8, aspect="auto")   # fail: light grey
+    im = ax.imshow(M, origin="lower", extent=ext, cmap=cmap, norm=norm, aspect="auto")
+    for y0, ls in [(-1, "--"), (1, ":")]: ax.axhline(y0, ls=ls, color=ORANGE, lw=2)
+    ax.plot([0, 2.125], [0, -2.125], color=INK2, lw=0.8)        # v_f = 0
+    ax.set_xlim(ext[:2]); ax.set_ylim(ext[2:])
+    ax.set_xlabel("anyon slide rate  v_a"); ax.set_ylabel("1.5 v_f − v_a")
+    ax.set_title(title, fontsize=10, loc="left")
+    plt.colorbar(im, ax=ax, label=cbl, fraction=0.05)
+
+def cell_T(va, y):
+    r = R.get((va, y, 256))
+    if r is None: return None
+    v = r["T"] / r["d"]
+    lab = ("%.2f" % v if np.isfinite(v) else "fail") + ("" if r["p"] in (0, 1) else "\n%d%%" % round(100 * r["p"]))
+    return v, lab
+def cell_a(va, y):
+    if (va, y, 256) not in R: return None
+    v = alpha(va, y); return v, ("%.2f" % v if np.isfinite(v) else "fail")
+def cell_h(va, y):
+    r = R.get((va, y, 128))
+    return None if r is None else (r["h"], "%.2f" % r["h"])
+
+fig, axs = plt.subplots(2, 2, figsize=(16, 12))
+heat(axs[0, 0], cell_T, LogNorm(0.6, 30), "Blues", "(a) median T/d at d = %g (20 trials; %% annihilated if not 0 or 100)" % (DSEP * 256),
+     "median T/d (sweeps per bond length)")
+heat(axs[0, 1], cell_a, TwoSlopeNorm(1, 0.7, 2.2), "RdBu_r", "(b) exponent α in T ∝ d^α, fit over d = 96, 192, 384",
+     "α  (1 = linear, 2 = quadratic)")
+heat(axs[1, 1], cell_h, LogNorm(0.03, 10), "Purples", "(d) median max extent along e1 / d at d = %g" % (DSEP * 128), "extent / d")
+VA_C = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
+ax = axs[1, 0]; cm = plt.get_cmap("coolwarm")
+for y in ys:
+    pts = [(R[(VA_C, y, s)]["d"], R[(VA_C, y, s)]["T"] / R[(VA_C, y, s)]["d"], R[(VA_C, y, s)]["p"])
+           for s in WANT if (VA_C, y, s) in R and np.isfinite(R[(VA_C, y, s)]["T"])]
+    if not pts or abs(y) > 1.25: continue
+    d, t, p = map(np.array, zip(*pts)); col = cm((y + 1.25) / 2.5)
+    ax.plot(d, t, "-", color=col, lw=1.5, label="%g" % y)
+    ax.scatter(d, t, s=36, color=[col if q == 1 else "white" for q in p], edgecolors=col, zorder=3)
+ax.set_xscale("log"); ax.set_yscale("log")
+ax.set_xlabel("initial separation d (bond lengths)"); ax.set_ylabel("median T / d")
+ax.set_title("(c) v_a = %g: T/d vs d for each y (hollow: some trials did not annihilate)" % VA_C, fontsize=10, loc="left")
+ax.legend(title="1.5 v_f − v_a", frameon=False, fontsize=8, ncol=2, loc="upper left")
+ax.grid(color=GRID, lw=0.8, which="both"); ax.set_axisbelow(True)
+fig.suptitle("e1 pair, TWO-LOW flux rule, grid regular in v_a and 1.5 v_f − v_a.  Dashed: y = −1 (free anyon speed);  "
+             "dotted: y = +1 (chase speed).  Grey: fail; white: v_f ≤ 0.", fontsize=11)
+fig.tight_layout()
+fig.savefig("img/e1push_2low_shear.png", dpi=140)
