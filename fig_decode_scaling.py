@@ -57,7 +57,7 @@ for c, v in zip(SERIES, VS):
 dmax = max(s for _, s in data) * DSEP
 dmin = min(s for _, s in data) * DSEP
 dd = np.logspace(np.log10(0.8 * dmin), np.log10(1.2 * dmax), 50)
-for a, p, lab in ((ax[0], 2, "∝ d²"), (ax[1], 1, "∝ d")):
+for a, p, lab in ((ax[0], 2, "∝ $\\ell^2$"), (ax[1], 1, "∝ $\\ell$")):
     lines = [l for l in a.get_lines() if len(l.get_xdata())]
     if lines:
         x0, y0 = lines[0].get_xdata()[-1], lines[0].get_ydata()[-1]
@@ -69,7 +69,7 @@ for a, ylab, title in ((ax[0], "mean time to decode (sweeps)", "Time"),
                        (ax[1], "mean span of touched region (bond lengths)", "Space")):
     a.set_xscale("log")
     a.set_yscale("log")
-    a.set_xlabel("initial separation d (bond lengths)")
+    a.set_xlabel("initial separation $\\ell$ (bond lengths)")
     a.set_ylabel(ylab)
     a.set_title(title + "  (annihilated trials only, ±1 s.e.)", loc="left")
     a.grid(color=GRID, lw=0.8, which="both")

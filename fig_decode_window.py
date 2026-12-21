@@ -36,7 +36,7 @@ for c, s in zip(SERIES, ss):
     p = np.array([(data[v, s][:, 0] == 0).mean() for v in vs])
     n = np.array([len(data[v, s]) for v in vs])
     e = np.sqrt(np.maximum(p * (1 - p), 1 / n) / n)
-    lab = "d = %.1f" % (s * DSEP)
+    lab = "$\\ell$ = %.1f" % (s * DSEP)
     ax[0].errorbar(vs, p, yerr=e, fmt="-o", color=c, lw=2, ms=6, mec="white", mew=1.5, label=lab)
     ax[1].plot(vs, [(data[v, s][:, 0] == 2).mean() for v in vs], "-o", color=c, lw=2, ms=5,
                mec="white", mew=1.2, label=lab)

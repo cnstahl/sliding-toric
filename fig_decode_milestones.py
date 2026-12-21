@@ -67,7 +67,7 @@ for k in range(4):
                        va="center", fontsize=8, color="white" if k in (0, 2) else INK)
     bottom += share[:, k]
 ax[0].set_xticks(x, ["%.0f" % (s * DSEP) for s in ss])
-ax[0].set_xlabel("initial separation d (bond lengths)")
+ax[0].set_xlabel("initial separation $\\ell$ (bond lengths)")
 ax[0].set_ylabel("share of mean decoding time")
 ax[0].set_title("v_a = %g: where the time goes" % VMAIN, loc="left")
 ax[0].set_ylim(0, 1)
@@ -82,11 +82,11 @@ for k in range(4):
 dd = np.array([0.8 * d[0], 1.2 * d[-1]])
 y0 = M[-1, 0]
 ax[1].plot(dd, y0 * (dd / d[-1]) ** 2, ":", color=REF, lw=1.2)
-ax[1].annotate("∝ d²", (dd[-1], y0 * (dd[-1] / d[-1]) ** 2), xytext=(4, 0), textcoords="offset points",
+ax[1].annotate("∝ $\\ell^2$", (dd[-1], y0 * (dd[-1] / d[-1]) ** 2), xytext=(4, 0), textcoords="offset points",
                color=INK2, va="center")
 ax[1].set_xscale("log")
 ax[1].set_yscale("log")
-ax[1].set_xlabel("initial separation d (bond lengths)")
+ax[1].set_xlabel("initial separation $\\ell$ (bond lengths)")
 ax[1].set_ylabel("mean phase duration (sweeps)")
 ax[1].set_title("v_a = %g: phase durations (±1 s.e.)" % VMAIN, loc="left")
 ax[1].grid(color=GRID, lw=0.8, which="both")
@@ -100,7 +100,7 @@ for c, v, mk in zip(["#6a4ce2", "#257de0", "#ec4647"], vs, ["s", "o", "^"]):
                mec="white", mew=1.2, label="v_a = %g" % v)
 ax[2].set_xscale("log")
 ax[2].set_ylim(0, 1)
-ax[2].set_xlabel("initial separation d (bond lengths)")
+ax[2].set_xlabel("initial separation $\\ell$ (bond lengths)")
 ax[2].set_ylabel("phase 1 share of mean time")
 ax[2].set_title("Start → merge share, by velocity", loc="left")
 ax[2].grid(color=GRID, lw=0.8, which="both")

@@ -21,7 +21,7 @@ for a, s in zip(axs, (16, 32)):
             txt = f"{T[i,j]:.0f}" if not np.isnan(T[i, j]) else "×"
             a.text(j, i, txt, ha="center", va="center", fontsize=9, color="white" if P[i, j] > 0.6 else "0.2")
     a.set_xticks(range(len(VF)), VF); a.set_yticks(range(len(VA)), VA)
-    a.set_xlabel("$v_f^0$"); a.set_title(f"sep {s} (d = {1.5*s:.0f})")
+    a.set_xlabel("$v_f^0$"); a.set_title(f"sep {s} ($\\ell$ = {1.5*s:.0f})")
 axs[0].set_ylabel("$v_a^0$")
 fig.colorbar(im, ax=axs, label="fraction annihilated (8 trials)", shrink=0.9)
 fig.suptitle("lone e1 pair, two-low rule: numbers are mean decoding time; × = none annihilated (string runs away)", fontsize=11)

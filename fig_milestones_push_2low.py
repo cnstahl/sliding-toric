@@ -60,16 +60,16 @@ for r, p in enumerate(pts):
         a.errorbar(d, M[:, k], yerr=[e.std() / len(e) ** 0.5 for e in E], fmt="-o", color=SERIES[k],
                    lw=2, ms=6, mec="white", mew=1.5, label="%s  (α = %.2f)" % (NAMES[k], fits[k + 1]))
     dd = np.array([0.8 * d[0], 1.25 * d[-1]])
-    for e, lab in [(1, "∝ d"), (2, "∝ d²")]:
+    for e, lab in [(1, "∝ $\\ell$"), (2, "∝ $\\ell^2$")]:
         y = 0.6 * T[-1] * (dd / dd[-1]) ** e
         a.plot(dd, y, ":", color=REF, lw=1.2)
         a.annotate(lab, (dd[-1], y[-1]), xytext=(4, 0), textcoords="offset points", color=INK2,
                    va="center", ha="left")
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(0.7 * d[0], 1.7 * d[-1])
     a.set_ylim(max(0.3, M[M > 0].min() / 2), T.max() * 3)
-    a.set_xlabel("initial separation d (bond lengths)")
+    a.set_xlabel("initial separation $\\ell$ (bond lengths)")
     a.set_ylabel("mean duration (sweeps)")
-    a.set_title("$v_a^0$ = %s, $v_f^0$ = %s: phase durations (±1 s.e.; α fit over d ≥ 50)" % p, loc="left")
+    a.set_title("$v_a^0$ = %s, $v_f^0$ = %s: phase durations (±1 s.e.; α fit over $\\ell$ ≥ 50)" % p, loc="left")
     a.grid(color=GRID, lw=0.8, which="both")
     a.spines[["top", "right"]].set_visible(False)
     a.legend(frameon=False, loc="upper left", fontsize=9)
@@ -87,9 +87,9 @@ for r, p in enumerate(pts):
     for i in range(len(ss)):
         b.text(i, 1.01, "%.1f" % (T[i] / d[i]), ha="center", va="bottom", fontsize=8, color=INK2)
     b.set_xticks(x, ["%.0f" % v for v in d])
-    b.set_xlabel("initial separation d (bond lengths)")
+    b.set_xlabel("initial separation $\\ell$ (bond lengths)")
     b.set_ylabel("share of mean decoding time")
-    b.set_title("where the time goes (number on top: T/d)", loc="left", pad=16)
+    b.set_title("where the time goes (number on top: T/$\\ell$)", loc="left", pad=16)
     b.set_ylim(0, 1)
     b.spines[["top", "right"]].set_visible(False)
 

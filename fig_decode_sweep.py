@@ -68,7 +68,7 @@ for a, field, ylab in ((ax[1, 0], 0, "P(success)"), (ax[1, 1], 3, "median time t
     for c, s in zip(SERIES, pick):
         j = ss.index(s)
         a.plot(vs, S[:, j, field], "-o", color=c, lw=2, ms=6, mec="white", mew=1.5,
-               label="d = %.1f" % (s * DSEP))
+               label="$\\ell$ = %.1f" % (s * DSEP))
     a.set_xlabel("anyon slide rate  v_a")
     a.set_ylabel(ylab)
     a.grid(color=GRID, lw=0.8)

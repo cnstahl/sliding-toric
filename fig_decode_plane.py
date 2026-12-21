@@ -83,7 +83,7 @@ for c, s in zip(SERIES, (1, 4, 8, 14)):
         x = plane[v, s]
         ok = x[x[:, 0] == 0, 1]
         med.append(np.median(ok) if len(ok) else np.nan)
-    a.plot(vs, med, "-o", color=c, lw=2, ms=6, mec="white", mew=1.5, label="d = %.1f" % (s * DSEP))
+    a.plot(vs, med, "-o", color=c, lw=2, ms=6, mec="white", mew=1.5, label="$\\ell$ = %.1f" % (s * DSEP))
 a.set_yscale("log")
 a.set_xlabel("anyon slide rate  v_a")
 a.set_ylabel("median time to annihilation")

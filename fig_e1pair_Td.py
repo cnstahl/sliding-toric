@@ -57,15 +57,15 @@ ax[0].annotate("2/3 (v = 0, exact)", (d[0], 2 / 3), xytext=(0, -12), textcoords=
                color=INK2, fontsize=8)
 ax[0].set_xscale("log")
 ax[0].set_yscale("log")
-ax[0].set_xlabel("initial separation d (bond lengths)")
-ax[0].set_ylabel("median T / d (sweeps per bond length)")
+ax[0].set_xlabel("initial separation $\\ell$ (bond lengths)")
+ax[0].set_ylabel("median T / $\\ell$ (sweeps per bond length)")
 ax[0].set_title("Levels off below v_c, keeps growing above", loc="left")
 ax[0].legend(frameon=False, ncol=2, fontsize=8, loc="upper left")
 
 for c, s in zip(SERIES, ss):
     y, p = np.array([td(v, s) for v in vs]).T
     vv = np.array(vs)
-    ax[1].plot(vv, y, "-", color=c, lw=2, label="d = %.0f" % (s * DSEP))
+    ax[1].plot(vv, y, "-", color=c, lw=2, label="$\\ell$ = %.0f" % (s * DSEP))
     full = p == 1
     ax[1].plot(vv[full], y[full], "o", color=c, ms=6, mec="white", mew=1.2)
     ax[1].plot(vv[~full], y[~full], "o", mfc="white", mec=c, mew=1.8, ms=6)
@@ -73,8 +73,8 @@ ax[1].axvline(VC, color=REF, lw=1, ls=":")
 ax[1].annotate("v_c = 1", (VC, 30), xytext=(-5, 0), textcoords="offset points", ha="right", color=INK2)
 ax[1].set_yscale("log")
 ax[1].set_xlabel("anyon slide rate  v_a")
-ax[1].set_ylabel("median T / d (sweeps per bond length)")
-ax[1].set_title("Curves for different d separate above v_c", loc="left")
+ax[1].set_ylabel("median T / $\\ell$ (sweeps per bond length)")
+ax[1].set_title("Curves for different $\\ell$ separate above v_c", loc="left")
 ax[1].legend(frameon=False, title="separation\n(bond lengths)", loc="center left", bbox_to_anchor=(1, 0.5))
 
 for a in ax:

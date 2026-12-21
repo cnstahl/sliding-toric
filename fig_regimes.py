@@ -120,13 +120,13 @@ for i, v in enumerate(vs2):
     ax[1, 1].plot(d, P, "-o", color=c, lw=2, ms=5, mec="white", mew=1.2, label="v_a = %g" % v)
     print("e1pair v=%-5g " % v + "  ".join("d=%.0f:Tmed=%.0f(P=%.2f)" % x for x in zip(d, T, P)))
 dd = np.array([3, 130])
-for p, k, lab in ((1, 0.6, "∝ d"), (2, 0.6, "∝ d²")):
+for p, k, lab in ((1, 0.6, "∝ $\\ell$"), (2, 0.6, "∝ $\\ell^2$")):
     ax[1, 0].plot(dd, k * dd ** p, ":", color=REF, lw=1.2)
     ax[1, 0].annotate(lab, (dd[-1], k * dd[-1] ** p), xytext=(4, 0), textcoords="offset points",
                       color=INK2, va="center")
 for a in ax[1]:
     a.set_xscale("log")
-    a.set_xlabel("initial separation d (bond lengths)")
+    a.set_xlabel("initial separation $\\ell$ (bond lengths)")
     style(a)
 ax[1, 0].set_yscale("log")
 ax[1, 0].set_ylabel("median time to annihilate (sweeps)")
