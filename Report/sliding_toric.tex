@@ -1,5 +1,9 @@
 \documentclass[]{article}
 
+\usepackage{graphicx}
+
+\graphicspath{ {../img/} }
+
 %opening
 \title{Sliding toric codes}
 \author{Charlie}
@@ -47,21 +51,42 @@ There are lots of varieties ot dynamics to consider. First, let's just consider 
 
 The first step slides anyons and flux in their respective direction. Define $\hat{e}_1 = \hat{y}$ (up), $\hat{e}_2$ to be $2\pi/3$ past that (down-right) and $\hat{e}_3$ to be $2\pi/3$ further beyond that (down-left). At each vertex, there is never an edge pointing in exactly the $\hat{e}_i$ direction, but there is always a unique edge with positive overlap with $\hat{e}_i$. One anyon-slide step consists of choosing a single vertex and then sliding any anyons on that vertex in their respective directions. For each $i$, if there is an $e_i$ anyon on that vertex, apply $X_e^i$ to the unique edge with positive overlap with $\hat{e}_i$.  This slides $e_i$ anyons in the positive $\hat{e}_i$ direction, and also sometimes annihilates anyons. 
 
-Each plaquette has three edges in the $-\hat{e}_i$ direction. A flux-slide step consists of choosing a plaquette at random, and then flipping all $X_e^i$ around the plaquette (applying $B_f^i$) if there is type-$i$ flux on the three edges in the $-\hat{e}_i$ direction, for each $i$. This is designed to push type-$i$ flux that is perpendicular to the $\hat{e}_i$ direction in the $+\hat{e}_i$ direction. The order does not matter (check this).
+Each face has three edges in the $-\hat{e}_i$ direction. A flux-slide step consists of choosing a face at random, and then flipping all $X_e^i$ around the face (applying $B_f^i$) if there is type-$i$ flux on any two edges in the $-\hat{e}_i$ direction, for each $i$. This is designed to push type-$i$ flux that is perpendicular to the $\hat{e}_i$ direction in the $+\hat{e}_i$ direction. Unfortunately the order matters. There are many different possible modifications of the rule, but for now lets apply all applicable $B_f^i$ operators simultaneously when there are multiple. 
 
-In the ``cool'' step, apply zero-temperature Glauber dynamics with respect to $H_\textrm{sim}$. On every edge there are $8=2^3$ possible states, and the edge state affects the energy of that edge and the two vertices around it. One edge-cool step consists of choosing one edge and then choosing between the lowest-energy of those 8 states with equal probability. On every plaquette $f$ there are also 8 possible $B_f$ operators to apply (including the trivial one), and none of these affect the anyon configuration. One plaquette-cool step consists of choosing one plaquette randomly, and then choosing between the lowest-energy configurations that result from applying the various $B_f$ combinations, with equal probability. 
+In the ``cool'' step, apply zero-temperature Glauber dynamics with respect to $H_\textrm{sim}$. On every edge there are $8=2^3$ possible states, and the edge state affects the energy of that edge and the two vertices around it. One edge-cool step consists of choosing one edge and then choosing between the lowest-energy of those 8 states with equal probability. On every face $f$ there are also 8 possible $B_f$ operators to apply (including the trivial one), and none of these affect the anyon configuration. One face-cool step consists of choosing one face randomly, and then choosing between the lowest-energy configurations that result from applying the various $B_f$ combinations, with equal probability. 
 
-The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_p=L^2$ plaquettes. One time step consists of $v_a N_v$ anyon-slide steps, $v_f N_p$ flux-slide steps, $N_e$ spin-cool steps, and $N_p$ plaquette-cool steps, all interleaved.
+The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_p=L^2$ faces. One time step consists of $v_a N_v$ anyon-slide steps, $v_f N_p$ flux-slide steps, $N_e$ spin-cool steps, and $N_p$ face-cool steps, all interleaved, allowing us to tune the anyon velocity and flux velocity separately.
 
 \subsection{The effective dynamics}
 
-Isolated anyons do not move at velocity $v_a$ because of lattice effects and because of the cooling, but we can calculate the effective velocity and confirm it numerically.
+Isolated anyons do not move at velocity $v_a$ because of lattice effects and because of the cooling, but we can calculate the effective velocity by combining the pushing and the  cooling. First consider an $e_1$ anyon at the front of a long flux string oriented in the $\hat{e}_1$ direction. The flux string is a rigid zig-zag because of the orientation of the honeycomb lattice. Every push moves the anyon forward by one and every cool moves it back, so the effective velocity is $v_a^\textrm{eff} = \frac{\sqrt3}{2}(v_a-1)$, where the numerical factor comes from the tilt of the edges. On the other hand, for an anyon trailing a long rigid flux string, cool moves and push moves work together and the effective velocity is $v_a^\textrm{eff} = \frac{\sqrt{3}}{2}(v_a+1)$. We can verify this numerically in Fig.~\ref{fig:anyon-velocity}.
 
-Similarly, perpendicular flux moves at a velocity that we can calculate and confirm numerically.
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth ]{lone_e1}
+	\caption{Extracting the velocity of single anyons either leading or trailing long flux strings.}
+	\label{fig:anyon-velocity}
+\end{figure}
+
+The $e_i$ flux oriented in the $\hat{e}_i$ direction does not move, but transverse flux does. We can make a sloppy calculation of the flux velocity by ignoring overhangs. Then, every flat edge of flux lies in a different column. The flux on each side of this flat edge can be oriented forward or backward with equal probability, so $3/4$ of the flat edges live on flippable faces. Each flip moves the flat edge up by $\sqrt{3}$, so the effective flux velocity is $v_f^\textrm{eff} = \frac{3\sqrt{3}}{4}v_f$. 
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{rotated_velocities}
+	\caption{Velocity of transverse flux}
+	\label{fig:flux-velocity}
+\end{figure}
 
 \section{Removing deconfined anyons}
 
-Individual anyons are confined and so would be removed by the cooling step at $v_a=v_f=0$. The sliding is designed to break a pair of deconfined anyons into confined pieces and then remove each of those pieces individually.  
+Individual anyons are confined and so would be removed by the cooling step at $v_a=v_f=0$. The sliding is designed to break a pair of deconfined anyons into confined pieces and then remove each of those pieces individually.  For a single pair of deconfined anyons, this proceeds by each deconfined anyon splitting into a net of confined anyons and flux. These nets fuse, and then resplit into composites with no topological charge such that each new composite can fuse to the vacuum. There are four milestones:
+\begin{enumerate}
+	\item The two initial nets fuse into one net
+	\item The one net breaks into two nets. One net only contains two anyons of the same color, and the other net contains the other four anyons
+	\item The second net breaks into two nets, so that no net contains multiple colors of anyons
+	\item There are not more anyons
+\end{enumerate}
+It is possible to measure the timescale of each of these processes. For the whole removal process to be linear, each one has to be linear (or faster) and different steps take longer than linear 
 
 \section{Making the model self-dual}
 
