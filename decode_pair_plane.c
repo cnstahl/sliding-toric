@@ -84,6 +84,10 @@
 //      dtcheck:  trial t n_flux n_anyons height
 //      (height along e1 of the e1 anyon above its starting vertex in bond lengths, or
 //      the last value if it is gone)
+//   7  (rotated only) a trailing e1 anyon: as 5, but the anyon sits at the bottom end of a
+//      straight type-1 zigzag running sep two-edge units up along e1 (the trail a lone e1
+//      leaves), whose top end carries no anyon, so the anyon climbs its own string.  Same
+//      time series as 5; keep tmax short enough that it never reaches the top end
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -531,6 +535,11 @@ static void seed_string(int sep, int m) {
 #endif
 }
 // init 6: type-1 string along the e2 trail, A(x,y) -bond 2-> B(x,y-1) -bond 0-> A(x,y-1) ...
+static void seed_trail(int n, int m) {        // A(0,0) -> B(1,-1) -> A(1,0) -> ... -> A(n,0)
+    for (int k = 0; k < n; k++) { flip_edge(k, 0, 1, m); flip_edge(k + 1, 0, 2, m); }
+    get(n, 0)->charge ^= 1; nany--;            // drop the top-end anyon: a free string end
+    refresh_vertex(n, 0, 0);
+}
 static void seed_tilted(int sep, int m) {
     int n = (int)lround(sep * sqrt(3.0) / 2), x0 = 0, y0 = n / 2;
     for (int k = 0; k < n; k++) { flip_edge(x0, y0 - k, 2, m); flip_edge(x0, y0 - k - 1, 0, m); }
@@ -562,7 +571,7 @@ int main(int argc, char **argv) {
     double dtc = argc > 7 ? atof(argv[7]) : 0;
     int init = argc > 8 ? atoi(argv[8]) : 0;
     double vf = argc > 9 ? atof(argv[9]) : 0;    // flux-slide rate per plaquette
-    if ((init == 1 || (init >= 3 && init <= 5)) && dtc <= 0) { fprintf(stderr, "init 1 needs dtcheck > 0\n"); return 1; }
+    if ((init == 1 || (init >= 3 && init <= 5) || init == 7) && dtc <= 0) { fprintf(stderr, "init 1 needs dtcheck > 0\n"); return 1; }
     capE = capP = 1024;
     E = malloc(capE * sizeof(Item)); P = malloc(capP * sizeof(Item));
     for (int tr = 0; tr < ntr; tr++) {
@@ -572,6 +581,12 @@ int main(int argc, char **argv) {
             get(0, 0)->charge |= init == 1 ? 7 : 1;
             nany = init == 1 ? 3 : 1;
             refresh_vertex(0, 0, 0);
+        } else if (init == 7) {
+#ifdef UNROTATED
+            fprintf(stderr, "init 7 is rotated only\n"); return 1;
+#else
+            seed_trail(sep, 4);
+#endif
         } else if (init == 6) {
 #ifdef UNROTATED
             fprintf(stderr, "init 6 is rotated only\n"); return 1;
@@ -668,7 +683,7 @@ int main(int argc, char **argv) {
                 }
                 continue;
             }
-            if (init == 5) {
+            if (init == 5 || init == 7) {
                 if (t >= tnext) {
                     tnext += dtc;
                     long nf = 0;
@@ -704,7 +719,7 @@ int main(int argc, char **argv) {
             }
         }
         if (!nany) ms[3] = t;
-        if (init == 1 || (init >= 3 && init <= 5)) { fflush(stdout); free(tab); continue; }
+        if (init == 1 || (init >= 3 && init <= 5) || init == 7) { fflush(stdout); free(tab); continue; }
         printf("%d %.4f %d %d %ld", !nany ? 0 : escaped ? 3 : 2, t, wbig, hbig, peak);
         if (dtc > 0) printf(" %.2f %.2f %.2f %.2f", ms[0], ms[1], ms[2], ms[3]);
         printf(" %.1f %.1f\n", se1, sperp);
