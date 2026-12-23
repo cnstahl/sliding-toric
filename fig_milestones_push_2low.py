@@ -37,8 +37,8 @@ def phases(a):
     end2 = np.where(skip, m3, m2)
     return np.stack([m1, end2 - m1, np.where(skip, 0, m3 - m2), m4 - m3], axis=1), skip.mean(), (a[:, 0] == 0).mean()
 
-fig, ax = plt.subplots(len(pts), 2, figsize=(13, 5 * len(pts)), squeeze=False,
-                       gridspec_kw={"width_ratios": [1.25, 1]})
+fig, ax = plt.subplots(1, len(pts), figsize=(6.6 * len(pts), 5), squeeze=False, sharey=True)
+YL = []   # shared y-range covering every panel
 for r, p in enumerate(pts):
     ss = sorted(s for q, s in data if q == p)
     d = np.array(ss) * S3
@@ -53,7 +53,7 @@ for r, p in enumerate(pts):
     fits = [np.polyfit(np.log(d[big]), np.log(np.maximum(y[big], 1e-9)), 1)[0] for y in [T] + list(M.T)]
     print("  exponents (d>=50): total %.2f, phases %s" % (fits[0], np.round(fits[1:], 2)))
 
-    a = ax[r, 0]
+    a = ax[0, r]
     a.plot(d, T, "-o", color=INK, lw=2, ms=6, mec="white", mew=1.5, label="total  (α = %.2f)" % fits[0])
     for k in range(4):
         E = [x[0][:, k] for x in P]
@@ -66,36 +66,16 @@ for r, p in enumerate(pts):
         a.annotate(lab, (dd[-1], y[-1]), xytext=(4, 0), textcoords="offset points", color=INK2,
                    va="center", ha="left")
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(0.7 * d[0], 1.7 * d[-1])
-    a.set_ylim(max(0.3, M[M > 0].min() / 2), T.max() * 3)
+    YL.append((max(0.3, M[M > 0].min() / 2), T.max() * 3))
     a.set_xlabel("initial separation $\\ell$ (bond lengths)")
-    a.set_ylabel("mean duration (sweeps)")
-    a.set_title("$v_a^0$ = %s, $v_f^0$ = %s: phase durations (±1 s.e.; α fit over $\\ell$ ≥ 50)" % p, loc="left")
+    if r == 0: a.set_ylabel("mean duration (sweeps)")
+    a.set_title("(%s) $v_a^0$ = %s, $v_f^0$ = %s" % (("abcd"[r],) + p), loc="left")
     a.grid(color=GRID, lw=0.8, which="both")
     a.spines[["top", "right"]].set_visible(False)
     a.legend(frameon=False, loc="upper left", fontsize=9)
 
-    b = ax[r, 1]
-    share = M / T[:, None]
-    x = np.arange(len(ss)); bottom = np.zeros(len(ss))
-    for k in range(4):
-        b.bar(x, share[:, k], 0.7, bottom=bottom, color=SERIES[k], edgecolor="white", lw=2)
-        for i in range(len(ss)):
-            if share[i, k] > 0.06:
-                b.text(i, bottom[i] + share[i, k] / 2, "%.0f%%" % (100 * share[i, k]), ha="center",
-                       va="center", fontsize=8, color="white" if k in (0, 2) else INK)
-        bottom += share[:, k]
-    for i in range(len(ss)):
-        b.text(i, 1.01, "%.1f" % (T[i] / d[i]), ha="center", va="bottom", fontsize=8, color=INK2)
-    b.set_xticks(x, ["%.0f" % v for v in d])
-    b.set_xlabel("initial separation $\\ell$ (bond lengths)")
-    b.set_ylabel("share of mean decoding time")
-    b.set_title("where the time goes (number on top: T/$\\ell$)", loc="left", pad=16)
-    b.set_ylim(0, 1)
-    b.spines[["top", "right"]].set_visible(False)
-
-h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in SERIES]
-fig.legend(h, NAMES, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.005))
-fig.suptitle("e1e2e3 composite pair, TWO-LOW flux rule: decoding milestones (annihilated trials; components checked every 0.25 sweeps)",
+ax[0, 0].set_ylim(min(y[0] for y in YL), max(y[1] for y in YL))
+fig.suptitle("e1e2e3 composite pair, TWO-LOW flux rule: phase durations (annihilated trials; ±1 s.e.; α fit over $\\ell$ ≥ 50)",
              x=0.01, ha="left")
-fig.tight_layout(rect=(0, 0.04, 1, 0.98))
+fig.tight_layout()
 save(fig, "milestones_push_2low", dpi=130)
