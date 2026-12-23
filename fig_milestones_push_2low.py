@@ -60,7 +60,7 @@ for r, p in enumerate(pts):
         a.errorbar(d, M[:, k], yerr=[e.std() / len(e) ** 0.5 for e in E], fmt="-o", color=SERIES[k],
                    lw=2, ms=6, mec="white", mew=1.5, label="%s  (α = %.2f)" % (NAMES[k], fits[k + 1]))
     dd = np.array([0.8 * d[0], 1.25 * d[-1]])
-    for e, lab in [(1, "∝ $\\ell$"), (2, "∝ $\\ell^2$")]:
+    for e, lab in [(1, "∝ $\\ell$")]:
         y = 0.6 * T[-1] * (dd / dd[-1]) ** e
         a.plot(dd, y, ":", color=REF, lw=1.2)
         a.annotate(lab, (dd[-1], y[-1]), xytext=(4, 0), textcoords="offset points", color=INK2,
