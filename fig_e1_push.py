@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from figsave import save
-from matplotlib.colors import LogNorm, TwoSlopeNorm
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 
 INK, INK2, GRID, ORANGE = "#191919", "#666666", "#e6e6e6", "#d9622b"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK,
@@ -40,7 +40,7 @@ def heat(ax, fn, norm, cmap, title, cbl, fmt="%.2f"):
             v = fn(va, y)
             if v is None: continue
             has[i, j] = True; M[i, j] = v[0]
-            dark = np.isfinite(v[0]) and cmap != "RdBu_r" and norm(v[0]) > 0.6
+            dark = np.isfinite(v[0]) and cmap != "RdBu_r" and norm(v[0]) > 0.78
             ax.text(va, y, v[1], ha="center", va="center", fontsize=5.5, color="white" if dark else INK)
     G = np.where(has & ~np.isfinite(M), 1.0, np.nan)
     ext = (vas[0] - .125, vas[-1] + .125, ys[0] - .125, ys[-1] + .125)
@@ -53,31 +53,17 @@ def heat(ax, fn, norm, cmap, title, cbl, fmt="%.2f"):
     ax.set_title(title, fontsize=10, loc="left")
     plt.colorbar(im, ax=ax, label=cbl, fraction=0.05)
 
-def cell_T(va, y):
-    r = R.get((va, y, 256))
-    if r is None: return None
-    v = r["T"] / r["d"]
-    lab = ("%.2f" % v if np.isfinite(v) else "fail") + ("" if r["p"] in (0, 1) else "\n%d%%" % round(100 * r["p"]))
-    return v, lab
 def cell_a(va, y):
     if (va, y, 256) not in R: return None
     v = alpha(va, y); return v, ("%.2f" % v if np.isfinite(v) else "fail")
-def cell_h(va, y):
-    r = R.get((va, y, 256))
-    if r is None: return None
-    return (r["h"], "%.2f" % r["h"]) if np.isfinite(r["T"]) else (np.nan, "fail")   # failed runs just hit the wmax cap
-
-fig, axs = plt.subplots(2, 2, figsize=(16, 12))
-L0 = DSEP * 256
-heat(axs[0, 1], cell_T, LogNorm(0.6, 30), "Blues",
-     "(b) median T/$\\ell$ at $\\ell$ = %g (20 trials; %% annihilated if not 0 or 100)" % L0, "median T/$\\ell$ (sweeps per bond length)")
-heat(axs[1, 0], cell_a, TwoSlopeNorm(1, 0.7, 2.2), "RdBu_r",
-     r"(c) exponent $\alpha$ in T $\propto \ell^\alpha$, fit over $\ell$ = 96, 192, 384", r"$\alpha$  (1 = linear, 2 = quadratic)")
-heat(axs[1, 1], cell_h, LogNorm(0.03, 1), "Purples",
-     "(d) median max extent along $e_1$ / $\\ell$ at $\\ell$ = %g" % L0, "extent / $\\ell$")
+fig, axs = plt.subplots(1, 2, figsize=(16, 6.6), gridspec_kw={"width_ratios": [1, 1.1]})
+# alpha map: white at the minimum (0.7), yellow at 1 (linear), orange at the maximum (2.2)
+WYO = LinearSegmentedColormap.from_list("wyo", [(0, "#ffffff"), (0.5, "#f5d23c"), (1, "#d9480f")])
+heat(axs[1], cell_a, TwoSlopeNorm(1, 0.7, 2.2), WYO,
+     r"(b) exponent $\alpha$ in T $\propto \ell^\alpha$, fit over $\ell$ = 96, 192, 384", r"$\alpha$  (1 = linear, 2 = quadratic)")
 VA_A = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 FIT_Y = (-1.0, 0.0, 0.75)
-ax = axs[0, 0]; cm = plt.get_cmap("coolwarm")
+ax = axs[0]; cm = plt.get_cmap("coolwarm")
 for y in ys:
     pts = [(R[(VA_A, y, s)]["d"], R[(VA_A, y, s)]["T"], R[(VA_A, y, s)]["p"])
            for s in WANT if (VA_A, y, s) in R and np.isfinite(R[(VA_A, y, s)]["T"])]
@@ -95,15 +81,13 @@ for y in ys:
             ax.plot(xx, c0 * xx ** a, "--", color=dc, lw=1.2, zorder=2)
             ax.annotate(r"$\alpha$ = %.2f" % a, (xx[-1], c0 * xx[-1] ** a), xytext=(4, 0),
                         textcoords="offset points", color=dc, fontsize=9, va="center")
-ax.axvline(L0, color=INK2, lw=1, ls=":")
-ax.text(L0, 0.98, r"$\ell$ = %g " % L0, transform=ax.get_xaxis_transform(), ha="right", va="top", fontsize=9, color=INK2)
 ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(18, 700)
 ax.set_xlabel(r"initial separation $\ell$ (bond lengths)"); ax.set_ylabel("median removal time T (sweeps)")
-ax.set_title(r"(a) $v_a^0$ = %g: raw T vs $\ell$ for each y (hollow: some trials did not annihilate; dashed: $\alpha$ fit)" % VA_A,
+ax.set_title(r"(a) $v_a^0$ = %g: T vs $\ell$ for each y (hollow: some trials did not annihilate; dashed: $\alpha$ fit)" % VA_A,
              fontsize=10, loc="left")
 ax.legend(title="1.5 $v_f^0$ − $v_a^0$", frameon=False, fontsize=8, ncol=2, loc="upper left")
 ax.grid(color=GRID, lw=0.8, which="both"); ax.set_axisbelow(True)
-fig.suptitle("e1 pair, TWO-LOW flux rule, grid regular in $v_a^0$ and 1.5 $v_f^0$ − $v_a^0$.  Dashed: y = −1 (free anyon speed);  "
-             "dotted: y = +1 (chase speed).  Grey: fail; white: $v_f^0$ ≤ 0.", fontsize=11)
+fig.suptitle("e1 pair, TWO-LOW flux rule.  (b): grid regular in $v_a^0$ and y = 1.5 $v_f^0$ − $v_a^0$; dashed: y = −1 (free anyon speed);  "
+             "dotted: y = +1 (chase speed); grey: fail; white: $v_f^0$ ≤ 0.", fontsize=11)
 fig.tight_layout()
 save(fig, "e1_push", dpi=140)
