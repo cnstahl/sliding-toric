@@ -2,7 +2,7 @@
 # scale-invariant (Binder-cumulant-like) quantity.  Per L, quadratic fit in p over the crossing window
 # (as fig_torus_crossing.py), evaluated at p_c; error from the fit covariance plus the p_c uncertainty.
 # Filled: timeouts count as failures; open: timeouts dropped from the trial count.
-# Usage: python3 fig_torus_pfail_pc.py [pc dpc]   (default: FSS fit L >= 64, 0.06543 +- 0.00011)
+# Usage: python3 code/fig_torus_pfail_pc.py [pc dpc]   (default: FSS fit L >= 64, 0.06543 +- 0.00011)
 import sys
 import numpy as np
 import matplotlib

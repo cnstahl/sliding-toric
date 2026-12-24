@@ -2,7 +2,7 @@
 # (timeouts count as failures) plotted against x = (p - p_c) L^(1/nu) with p_c, nu fixed at the
 # narrow-window fit of fig_torus_fss.py (L >= 64, p = 0.058-0.072, cubic).  No new fit: this tests how
 # far out the collapse holds.  Points with no failures are left out.
-# Usage: python3 fig_torus_fss_wide.py [pc nu]
+# Usage: python3 code/fig_torus_fss_wide.py [pc nu]
 import glob, re, sys
 from torus_load import load, CSUF
 import numpy as np

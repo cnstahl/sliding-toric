@@ -2,9 +2,9 @@
 # Pull the Sherlock torus-decoder runs (torus.sbatch) and merge chunks:
 #   $SCRATCH/sliding-toric/torus/va{va}_vf{vf}_L{L}_p{p}_c{c}.txt -> data/torus_sherlock/va{va}_vf{vf}_L{L}_p{p}.txt
 # Only finished chunks (.txt, not .tmp) are pulled.
-# Usage: sherlock/fetch_torus.sh [subdir]   (default torus; torus_bw -> data/torus_bw_sherlock)
+# Usage: code/sherlock/fetch_torus.sh [subdir]   (default torus; torus_bw -> data/torus_bw_sherlock)
 set -e
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 SUB=${1:-torus}
 R=sherlock:/scratch/users/cstahl/sliding-toric/$SUB
 RAW=data/raw_${SUB}_sherlock; DST=data/${SUB}_sherlock

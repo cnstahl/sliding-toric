@@ -1,14 +1,14 @@
-# The stuck core of failing trial 466 rebuilt by hand with longer inner strings (analysis/torus_build.py):
+# The stuck core of failing trial 466 rebuilt by hand with longer inner strings (code/analysis/torus_build.py):
 # central backward vertex with n-edge type-1/2/3 strings along -e1/-e2/-e3 to three junctions, each
 # with two m-edge legs ending in single-colour anyons.  Apply the backward move at the central vertex,
-# then run on with the backward rule (decode_torus resume ... bw=1).  Usage: python3 fig_torus_core.py [n]
-import subprocess, sys
+# then run on with the backward rule (decode_torus resume ... bw=1).  Usage: python3 code/fig_torus_core.py [n]
+import os, subprocess, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
-sys.path.insert(0, "analysis")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "analysis"))
 from torus_build import stuck_core
 from torus_snap import load, FTYPE
 from torus_draw import COL, EOFF, centres

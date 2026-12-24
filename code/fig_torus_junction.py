@@ -1,14 +1,14 @@
 # Zoom on the stuck junction of failing trial 466 (L=96, p=0.045, v_a^0=1.5, v_f^0=1) at t = 50.
 # Flux edges coloured by type (1, 2, 3 = red, green, blue) and anyons, in a fixed window on the
 # junction, at several times: the junction's red (type-1) segment runs along -e1, and type-1 flux
-# parallel to e1 never slides.  Usage: python3 fig_torus_junction.py [t1 t2 ...]
-import sys
+# parallel to e1 never slides.  Usage: python3 code/fig_torus_junction.py [t1 t2 ...]
+import os, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
-sys.path.insert(0, "analysis")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "analysis"))
 from torus_snap import load, FTYPE
 from torus_draw import COL, EOFF, centres
 from figsave import save

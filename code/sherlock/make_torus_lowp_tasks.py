@@ -3,10 +3,10 @@
 # from a rough p^w extrapolation of the BW Sherlock scan.  Mean decoding time per trial is
 # taken from that scan at p = 0.02 (an overestimate at lower p).  Runs use decode_torus -q, which
 # prints only failing trials and a summary line.
-# Usage: python3 sherlock/make_torus_lowp_tasks.py [out]   (default sherlock/torus_lowp_tasks.txt)
+# Usage: python3 code/sherlock/make_torus_lowp_tasks.py [out]   (default code/sherlock/torus_lowp_tasks.txt)
 import sys
 import numpy as np
-OUTF = sys.argv[1] if len(sys.argv) > 1 else "sherlock/torus_lowp_tasks.txt"
+OUTF = sys.argv[1] if len(sys.argv) > 1 else "code/sherlock/torus_lowp_tasks.txt"
 K, TARGET = 0.45e-6, 1500.0
 # (L, p): trials
 NTR = {

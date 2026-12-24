@@ -8,14 +8,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
-sys.path.insert(0, "analysis")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "analysis"))
 from torus_snap import load, FTYPE
 from torus_draw import COL, EOFF, centres
 from figsave import save
 R3 = np.sqrt(3)
 SNAP = "data/torus_fail/bw466_short.bin"
 if not os.path.exists(SNAP):
-    if not os.path.exists("data/torus_fail/snap_466.bin"): subprocess.run([sys.executable, "fig_torus_failure.py"], check=True)
+    if not os.path.exists("data/torus_fail/snap_466.bin"): subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig_torus_failure.py")], check=True)
     subprocess.run(["bin/decode_torus", "resume", "1.5", "1", "1", "data/torus_fail/snap_466.bin", "50", "8760",
                     "12", "1", "0.25", SNAP], check=True)
 L, t, st, q = load(SNAP)

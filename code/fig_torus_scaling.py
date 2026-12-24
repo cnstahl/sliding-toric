@@ -4,7 +4,7 @@
 #   time:     <T_dec> = A_p + B_p (ln L)^eta, one eta shared by all p (A_p, B_p per p);
 #             also fitted with eta free per p, and against a power law T = a_p L^z_p for comparison.
 # Timeouts count as failures (and enter <T> at tmax).  Data: data/torus_bw_all_sherlock via torus_load.
-# Usage: python3 fig_torus_scaling.py [pc]
+# Usage: python3 code/fig_torus_scaling.py [pc]
 import sys
 import numpy as np
 from scipy.optimize import least_squares

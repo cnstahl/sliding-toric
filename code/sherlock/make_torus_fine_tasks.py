@@ -1,12 +1,12 @@
 # Work list for the fine scan around the BW threshold (p_c ~ 0.065 at va=1.5, vf=1).
 # Same packing as make_torus_tasks.py, but <t>(L, p) comes from the Sherlock BW scan
 # (data/torus_bw_sherlock), extrapolated past L=128 with the 96 -> 128 power law.
-# Usage: python3 sherlock/make_torus_fine_tasks.py [out [L:n,L:n,... [p,p,...]]]
-#   (defaults sherlock/torus_fine_tasks.txt and the fine-scan grid below)
+# Usage: python3 code/sherlock/make_torus_fine_tasks.py [out [L:n,L:n,... [p,p,...]]]
+#   (defaults code/sherlock/torus_fine_tasks.txt and the fine-scan grid below)
 import sys
 import numpy as np
 DDIR = "data/torus_bw_sherlock"
-OUTF = sys.argv[1] if len(sys.argv) > 1 else "sherlock/torus_fine_tasks.txt"
+OUTF = sys.argv[1] if len(sys.argv) > 1 else "code/sherlock/torus_fine_tasks.txt"
 import os
 K, TARGET = 0.45e-6, float(os.environ.get("TARGET", 1500.0))
 PS = [0.058, 0.060, 0.062, 0.064, 0.066, 0.068, 0.070, 0.072]

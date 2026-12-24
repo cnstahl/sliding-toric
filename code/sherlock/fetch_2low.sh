@@ -3,7 +3,7 @@
 #   e1push_2low/va{va}_vf{vf}_s{s}.txt          -> data/e1push_2low/
 #   milestones_push_2low/va{va}_vf{vf}_s{s}_c{c}.txt -> data/milestones_push_2low/va{va}_vf{vf}_s{s}.txt (chunks merged)
 set -e
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 R=sherlock:/scratch/users/cstahl/sliding-toric
 mkdir -p data/raw_2low data/e1push_2low data/milestones_push_2low
 for d in e1push_2low milestones_push_2low; do

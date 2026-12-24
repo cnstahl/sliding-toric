@@ -2,7 +2,7 @@
 # (data/torus_bw_pooled_sherlock: coarse scan + fine scan p = 0.058..0.072).
 # (a) p_fail vs p near the crossing, with a quadratic fit in p per L over the window;
 # (b) crossing p*(L, 2L-ish) of consecutive-L fitted curves vs 1/L_mean.
-# Usage: python3 fig_torus_crossing.py [datadir [pmin pmax]]
+# Usage: python3 code/fig_torus_crossing.py [datadir [pmin pmax]]
 import glob, re, sys
 from torus_load import load, CSUF
 import numpy as np

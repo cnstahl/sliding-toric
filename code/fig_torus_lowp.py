@@ -1,7 +1,7 @@
 # Low-p behaviour of the BW torus decoder (va=1.5, vf=1): p_fail vs p on log-log axes for each L and
 # the effective failure weight w(L) = d ln p_fail / d ln p from a power-law fit over p <= PMAX.
 # Data: data/torus_bw_all_sherlock (the low-p -q runs pooled with the full-output runs), p <= 0.045.
-# Usage: python3 fig_torus_lowp.py [pmax]   (default 0.03)
+# Usage: python3 code/fig_torus_lowp.py [pmax]   (default 0.03)
 import glob, re, sys
 from collections import defaultdict
 import numpy as np

@@ -4,7 +4,7 @@ e62359a): a face flips when at least two of its three -e_i side edges carry its 
     vs time up to t = 800 (linear axes), for each seed (data/rotated/str_r2_vf*_s*.txt from ./rotated, string mode;
     columns t position flux_edges_per_column).
 (b) fitted velocities: lattice (slope over the second half of each run, mean +- s.e. over
-    seeds) and the 1D chain MC (data/chain2/rule2.txt from analysis/chain2_mc.c; columns
+    seeds) and the 1D chain MC (data/chain2/rule2.txt from code/analysis/chain2_mc.c; columns
     N vf rule v v/vf flux_per_col; seeds averaged), with the exact small-v_f slope 3 sqrt3/4.
 Velocities in bond lengths per sweep, for a string perpendicular to e1."""
 import glob, re

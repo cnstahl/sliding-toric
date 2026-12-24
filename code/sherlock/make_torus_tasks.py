@@ -1,12 +1,12 @@
-# Pack the (L, p, trials) work for sherlock/torus.sbatch into array tasks of ~TARGET seconds.
+# Pack the (L, p, trials) work for code/sherlock/torus.sbatch into array tasks of ~TARGET seconds.
 # Cost per trial ~ K L^2 <t>, K from local timing; <t>(L, p) from the local (1.5, 1) scan,
 # interpolated in log p and extrapolated in L with the 32 -> 48 power law.
-# Writes sherlock/torus_tasks.txt: one line per task, items "L,p,chunk,ntrials" separated by spaces.
-# Usage: python3 sherlock/make_torus_tasks.py [timing_dir [out]]  (defaults data/torus, sherlock/torus_tasks.txt)
+# Writes code/sherlock/torus_tasks.txt: one line per task, items "L,p,chunk,ntrials" separated by spaces.
+# Usage: python3 code/sherlock/make_torus_tasks.py [timing_dir [out]]  (defaults data/torus, code/sherlock/torus_tasks.txt)
 import sys
 import numpy as np
 DDIR = sys.argv[1] if len(sys.argv) > 1 else "data/torus"
-OUTF = sys.argv[2] if len(sys.argv) > 2 else "sherlock/torus_tasks.txt"
+OUTF = sys.argv[2] if len(sys.argv) > 2 else "code/sherlock/torus_tasks.txt"
 K, TARGET = 0.45e-6, 1500.0
 PS = [0.02, 0.03, 0.04, 0.045, 0.05, 0.055, 0.06, 0.065, 0.07, 0.08, 0.10]
 NTR = {8: 20000, 16: 20000, 24: 20000, 32: 20000, 48: 10000, 64: 10000, 96: 5000, 128: 2000}

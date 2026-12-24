@@ -9,7 +9,7 @@
 #   * malformed lines (two writes interleaved) are dropped;
 #   * a point is written once no chunk is still working on it.  Chunks whose array task
 #     has completed are listed in data/plane2_raw/FINISHED ("v c" per line, written by
-#     sherlock/fetch_r3.sh from sacct); any other chunk is working on its last sep if
+#     code/sherlock/fetch_r3.sh from sacct); any other chunk is working on its last sep if
 #     that sep is short, else on the next sep.
 # Lost lines are a contiguous block of seeds, not selected by outcome, so short points
 # are unbiased; their trial counts are printed.
@@ -21,7 +21,7 @@ import re
 
 SRC, DST = "data/plane2_raw", "data/plane2"
 TRIALS = 250
-SS = [4, 8, 12, 16, 24, 32, 48]     # as in sherlock/plane_sweep.sbatch
+SS = [4, 8, 12, 16, 24, 32, 48]     # as in code/sherlock/plane_sweep.sbatch
 
 finished = set()
 if os.path.exists(SRC + "/FINISHED"):

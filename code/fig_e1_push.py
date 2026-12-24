@@ -2,7 +2,7 @@
 # data/e1push_2low_shear/va{va}_y{y}_s{sep}.txt: outcome time width height peak span_e1 span_perp;
 # init 2 (e1 pair, transverse string), tmax = 50 sep, wmax 1024, ell = 1.5 sep bond lengths.
 # Predicted window: -1 < y < 1 (lower: free anyon speed (sqrt3/2)(v_a-1) = string speed ~1.30 v_f;
-# upper: chase speed (sqrt3/2)(v_a+1)).  Usage: python3 fig_e1_push.py [v_a for panel a]
+# upper: chase speed (sqrt3/2)(v_a+1)).  Usage: python3 code/fig_e1_push.py [v_a for panel a]
 import glob, re, sys
 import numpy as np
 import matplotlib

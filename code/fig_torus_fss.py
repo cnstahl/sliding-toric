@@ -1,7 +1,7 @@
 # Finite-size-scaling fit of the BW torus decoder threshold at va=1.5, vf=1 (pooled Sherlock data).
 # Model: p_fail = sum_k a_k x^k, x = (p - p_c) L^(1/nu), k <= DEG; weighted least squares.
 # Prints fits for several L sets / windows / degrees, plots the collapse for the main one.
-# Usage: python3 fig_torus_fss.py [datadir]
+# Usage: python3 code/fig_torus_fss.py [datadir]
 import glob, os, re, sys
 from torus_load import load, CSUF
 import numpy as np

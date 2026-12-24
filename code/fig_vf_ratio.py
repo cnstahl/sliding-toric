@@ -5,7 +5,7 @@
   * rotated lattice, any two low edges -- (3 sqrt3/4) v_f at small v_f, drifts up slowly
 Rotated data: data/rotated/str_r{2,3}_vf*_s*.txt from ./rotated (string mode), slope over the
 second half of each run.  Rotated 1D chain MC: data/chain2/rule{3,2,2_nowell}.txt from
-analysis/chain2_mc.c (columns N vf rule v v/vf flux_per_col; seeds averaged).  All velocities in bond lengths per sweep, for the string
+code/analysis/chain2_mc.c (columns N vf rule v v/vf flux_per_col; seeds averaged).  All velocities in bond lengths per sweep, for the string
 perpendicular to e1."""
 import glob, re
 import numpy as np

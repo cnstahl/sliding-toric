@@ -1,7 +1,7 @@
 # Offline decoding on an L x L torus (decode_torus.c): i.i.d. X^i errors at rate p per
 # colour per edge, dynamics until no anyons remain, success = trivial sector.
 # data/torus/va{va}_vf{vf}_L{L}_p{p}.txt: outcome t n_err n_flux_left bits
-# Usage: python3 fig_torus_decoder.py [va vf [datadir [pc]]]   (defaults 1.5 1 data/torus_bw_all_sherlock;
+# Usage: python3 code/fig_torus_decoder.py [va vf [datadir [pc]]]   (defaults 1.5 1 data/torus_bw_all_sherlock;
 #   data/torus_sherlock holds the merged Sherlock runs, figures get a _sherlock suffix)
 # Main figure: (a) p_fail vs p; (b) p_fail vs L and (c) mean decoding time vs L, for p < pc only
 #   (pc default 0.065, the crossing of the BW Sherlock scan).
