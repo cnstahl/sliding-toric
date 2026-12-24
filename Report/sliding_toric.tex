@@ -65,7 +65,7 @@ In the ``cool'' step, apply zero-temperature Glauber dynamics with respect to $H
 	\label{fig:nucleation}
 \end{figure}
 
-It turns out that one more dynamical move is necessary. A vertex where each flux leaves pointing in its negative direction is frozen but fragile, in the sense that each flux wants to leave the vertex but cannot. To make this vertex mobile, we include a nucleation move. A nucleation step consists of choosing a vertex $v$ and, if it is inverted in this sense, applying $B_f^i$ to the face in the $+\hat{e}_i$ direction, for each $i$. This is shown (microscopically) in Fig.~\ref{fig:nucleation}.
+It turns out that one more dynamical move is necessary. A vertex where each flux leaves pointing in its negative direction is frozen but fragile, in the sense that each flux wants to leave the vertex but cannot. To make this vertex mobile, we include a nucleation move. A nucleation step consists of choosing a vertex $v$ and, if it is inverted in this sense and has no anyons, applying $B_f^i$ to the face in the $+\hat{e}_i$ direction, for each $i$. This is shown (microscopically) in Fig.~\ref{fig:nucleation}.
 
 The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_f=L^2$ faces. One time step consists of $v_a^0 N_v$ anyon-slide and nucleation steps, $3 v_f^0 N_f$ flux-slide steps (with the 3 coming from the randomly chosen color), $N_e$ spin-cool steps, and $N_f$ face-cool steps, all interleaved, allowing us to tune the anyon velocity and flux velocity separately. 
 
