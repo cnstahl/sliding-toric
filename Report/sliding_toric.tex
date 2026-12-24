@@ -1,5 +1,6 @@
 \documentclass[]{article}
 
+\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true, citecolor=ForestGreen, linkcolor=RoyalBlue, urlcolor=cyan]{hyperref}
@@ -8,7 +9,7 @@
 
 %opening
 \title{Sliding toric codes}
-\author{Charlie}
+\author{Charlie (numerics by Claude)}
 
 \begin{document}
 
@@ -22,7 +23,7 @@ Consider three coupled toric codes,
 \end{equation}
 where $B = \prod X$ and $A = \prod Z$. I don't prefer this convention in general, but it's the better one for pictures.
 
-Note that the $h$ and $J_X$ terms compete. Consider the limit $h \gg J_X$ so that the composite anyons $m_1m_2$, $m_2m_3$, and $m_3m_1$ are condensed. This confines individual $e$ anyons but leaves the composite $e_1e_2e_3$ deconfined. We will call violations of the last terms ``flux.'' Note that flux terms can only be violated in pairs. Define type-1 flux as a simultaneous violation of $Z_e^1Z_e^2$ and $Z_e^1Z_e^3$. The resulting Hamiltonian is
+Note that the $h$ and $J_X$ terms compete. Consider the limit $h \gg J_X$ so that the composite anyons $m_1m_2$, $m_2m_3$, and $m_3m_1$ are condensed. This confines individual $e$ anyons but leaves the composite $e_1e_2e_3$ deconfined. We will call violations of the last terms ``flux.'' Note that flux terms can only be violated in pairs (in other words, the last term is redundant). Define type-1 flux as a simultaneous violation of $Z_e^1Z_e^2$ and $Z_e^1Z_e^3$, and similar for type-2 and type-3. The resulting Hamiltonian is
 \begin{equation}
 	H = -J \sum_f B_f^1B_f^2B_f^3 - J\sum_{i=1}^3 \sum_v A_v^i - J\sum_e (Z_e^1Z_e^2 + Z_e^2Z_e^3 + Z_e^3Z_e^1)/2,
 \end{equation}
@@ -53,11 +54,13 @@ There are lots of varieties of dynamics to consider. First, let's just consider 
 
 The first step slides anyons and flux in their respective direction. Define $\hat{e}_1 = \hat{y}$ (up), $\hat{e}_2$ to be $2\pi/3$ past that (down-right) and $\hat{e}_3$ to be $2\pi/3$ further beyond that (down-left). At each vertex, there is never an edge pointing in exactly the $\hat{e}_i$ direction, but there is always a unique edge with positive overlap with $\hat{e}_i$. One anyon-slide step consists of choosing a single vertex and then sliding any anyons on that vertex in their respective directions. For each $i$, if there is an $e_i$ anyon on that vertex, apply $X_e^i$ to the unique edge with positive overlap with $\hat{e}_i$.  This slides $e_i$ anyons in the positive $\hat{e}_i$ direction, and also sometimes annihilates anyons. 
 
-Each face has three edges in the $-\hat{e}_i$ direction. A flux-slide step consists of choosing a face $f$ and color $i$ at random, and then flipping all $X_e^i$ around the face (applying $B_f^i$) if there is type-$i$ flux on any two edges in the $-\hat{e}_i$ direction, for each $i$. This is designed to push type-$i$ flux that is perpendicular to the $\hat{e}_i$ direction in the $+\hat{e}_i$ direction. 
+Each face has three edges in the $-\hat{e}_i$ direction. A flux-slide step consists of choosing a face $f$ and color $i$ at random, and then flipping all $X_e^i$ around the face (applying $B_f^i$) if there is type-$i$ flux on any two edges in the $-\hat{e}_i$ direction. This is designed to push type-$i$ flux that is perpendicular to the $\hat{e}_i$ direction in the $+\hat{e}_i$ direction. 
 
 In the ``cool'' step, apply zero-temperature Glauber dynamics with respect to $H_\textrm{sim}$. On every edge there are $8=2^3$ possible states, and the edge state affects the energy of that edge and the two vertices around it. One edge-cool step consists of choosing one edge and then choosing between the lowest-energy of those 8 states with equal probability. On every face $f$ there are also 8 possible $B_f$ operators to apply (including the trivial one), and none of these affect the anyon configuration. One face-cool step consists of choosing one face randomly, and then choosing between the lowest-energy configurations that result from applying the various $B_f$ combinations, with equal probability. 
 
-The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_f=L^2$ faces. One time step consists of $v_a^0 N_v$ anyon-slide steps, $3 v_f^0 N_f$ flux-slide steps (with the 3 coming from the randomly chosen color), $N_e$ spin-cool steps, and $N_f$ face-cool steps, all interleaved, allowing us to tune the anyon velocity and flux velocity separately.
+The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_f=L^2$ faces. One time step consists of $v_a^0 N_v$ anyon-slide steps, $3 v_f^0 N_f$ flux-slide steps (with the 3 coming from the randomly chosen color), $N_e$ spin-cool steps, and $N_f$ face-cool steps, all interleaved, allowing us to tune the anyon velocity and flux velocity separately. 
+
+(It turns out that one more dynamical move is necessary. Configurations exist where all three flux flavors are pointing out of a vertex in their negative directions, and then branch into )
 
 \subsection{The effective dynamics}
 
@@ -72,12 +75,12 @@ Isolated anyons do not move at velocity $v_a^0$ because of lattice effects and b
 
 \begin{figure}
 	\centering
-	\includegraphics[width=\textwidth]{rotated_velocities}
-	\caption{Velocity of transverse flux}
+	\includegraphics[width=.7\textwidth]{flux_velocity}
+	\caption{Velocity of transverse flux. Panel a shows the raw data, while panel b shows fitted velocites along with the low-$v_f^0$ approximation and a 1d Monte-Carlo simulation that takes overhangs into account.}
 	\label{fig:flux-velocity}
 \end{figure}
 
-The $e_i$ flux oriented in the $\hat{e}_i$ direction does not move, but transverse flux does. We can make a sloppy calculation of the flux velocity by ignoring overhangs. Then, every flat edge of flux lies in a different column. The flux on each side of this flat edge can be oriented forward or backward with equal probability, so $3/4$ of the flat edges live on flippable faces. Each flip moves the flat edge up by $\sqrt{3}$, so the effective flux velocity is $v_f = \frac{3\sqrt{3}}{4}v_f^0$.  We can test this numerically in Fig.~\ref{fig:flux-velocity}.
+The $e_i$ flux oriented in the $\hat{e}_i$ direction does not move, but transverse flux does. We can make a sloppy calculation of the flux velocity by ignoring overhangs. Then, every flat edge of flux lies in a different column. The flux on each side of this flat edge can be oriented forward or backward with equal probability, so $3/4$ of the flat edges live on flippable faces. Each flip moves the flat edge up by $\sqrt{3}$, so the effective flux velocity is $v_f = \frac{3\sqrt{3}}{4}v_f^0$.  We can test this numerically in Fig.~\ref{fig:flux-velocity}. The no-overhangs assumption is decent, and a 1d Monte-Carlo simulation that includes overhangs is nearly exact.
 
 \section{Removing deconfined anyons}
 
@@ -92,11 +95,29 @@ For a single pair of deconfined anyons, this proceeds by each deconfined anyon s
 	\item The second net breaks into two nets, so that no net contains multiple colors of anyons
 	\item There are no more anyons
 \end{enumerate}
+These steps are illustrated in Fig.~\ref{fig:removal-steps}.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{removal_steps}
+	\caption{Four steps to remove a pair of deconfined anyons, each of which expands into a net of confined anyons and flux. 1) Fuse the two nets. 2) Break off one of the colors. 3) Break into three monochromatic nets. 4) Remove all the nets.}
+	\label{fig:removal-steps}
+\end{figure}
+
 It is possible to measure the timescale of each of these processes. For the whole removal process to be linear, each one has to be linear (or faster) in the separation $\ell$ of the initial anyon pair. 
 
 For the first step to proceed, the anyons have to break free and travel ballistically. This requires $v_a^->0$, or $v_a^0>1$. This ensures that the deconfined anyon breaks into a net of three confined anyons that can travel and find the other net. 
 
+For the final step to proceed, the flux has to pull the anyons together. This is nontrivial, and is handled in the next subsection.
+
 \subsection{Removing transverse pairs}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=.6\textwidth]{flux_configurations}
+	\caption{Colinear flux is removed ballistically regardless of $v_a^0$. If the flux is transverse and $v_a^->v_f$, then the anyons escape the flux. Alternatively, if $v_f>v_a^+$, then the flux escapes the anyons. This leaves an open range $v_a^-<v_f<v_a^+$ in which the anyons stay with the flux and the cooling steps can properly remove the anyons.}
+	\label{fig:flux-configs}
+\end{figure}
 
 In the 1d sliding Ising models, once the confined domain walls meet up, the cooling dynamics can remove the resulting topologically trivial excitation. This is because the two paired domain walls and their flux string are all colinear and the trailing domain wall always catches up. In the 2d toric code, the same is true if two $e_1$ anyons and their flux line are all colinear. But, if the anyons are separated by flux transverse to the $\hat{e}_1$ direction, the anyons can travel faster than the flux. We have to push the flux to make sure that the anyons don't run away. But if we push the flux too fast, then the flux runs away! These configurations are shown in Fig.~\ref{fig:flux-configs}, which shows that the range in which the flux and anyons stay together is $v_a^-<v_f<v_a^+$, which translates to 
 \begin{equation}
@@ -106,13 +127,90 @@ for small $v_f$, with the range remaining approximate for reasonable values of $
 
 \begin{figure}
 	\centering
-	\includegraphics[width=\textwidth]{flux_configurations}
-	\caption{Colinear flux is removed ballistically regardless of $v_a^0$. If the flux is transverse and $v_a^->v_f$, then the anyons escape the flux. Alternatively, if $v_f>v_a^+$, then the flux escapes the anyons. This leaves an open range $v_a^-<v_f<v_a^+$ in which the anyons stay with the flux and the cooling steps can properly remove the anyons.}
-	\label{fig:flux-configs}
+	\includegraphics[width=\textwidth]{e1_push}
+	\caption{Removing transverse flux at a variety of velocity pairs. Removal time is most clearly linear in $\ell$ for $v_a^0 \approx 1.5 v_f^0$.}
+	\label{fig:e1push}
 \end{figure}
 
-\section{Making the model self-dual}
+We can test this transverse flux removal for a variety of $v_a^0$ and $v_f^0$. For each velocity pair, we initialize the system with a single pair of $e_1$ anyons separated by $\ell$ in the transverse direction, then run the dynamics. For each $v_a^0$, if $v_f^0$ is too small or too large, the entire flux/anyons configuration gains large extent in the $\hat{e}_1$ direction, and never annihilates. Within the good window, the entire configuration stays mostly flat as it slides and annihilates in time linear in $\ell$. Results are shown in Fig.~\ref{fig:e1push}.
 
-Notice that we don't have a mechanism to slide $m$ anyons as written. Instead, consider five copies of the toric code\dots
+\subsection{Removing entire deconfined pairs}
+
+Now that we have a handle on the best values for $v_a^0$ and $v_f^0$, we can try the entire process of removing a pair of deconfined anyons initially separated by distance $\ell$. In Fig.~\ref{fig:remove-deconf} we plot the time taken to remove a pair of deconfined anyons, split into the four steps. Steps 1, 2, and 4 all take time approximately linear in $\ell$, while step 3 is sublinear in $\ell$. I don't know why that is, but maybe it's that step 2 already gets close to breaking into three disjoint monotone nets before it can break into two.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{milestones_push_2low}
+	\caption{Time for removal of the pair of deconfined anyons, split by steps. At both velocity pairs, all steps proceed in linear or sublinear time. }
+	\label{fig:remove-deconf}
+\end{figure}
+
+\section{An offline decoder}
+
+Inspired by ``Local decoders for fault-tolerant quantum computation and translation-invariant stabilizer codes,'' I would expect that these dynamics will also have a threshold as an offline decoder. Maybe it would even be possible to prove the existence of a threshold, via a similar noise-clustering argument.
+
+\section{Online performance}
+
+But I expect that they will not work well in the presence of real-time noise. One initial test for this would be to initialize a well-separated pair of deconfined anyons and then run noisy dynamics and see if the large error gets removed in linear time.
+
+\section{Simultaneous magnetic decoding}
+
+Notice that we don't have a mechanism to slide $m$ anyons yet. To do so we have to condense electric and magnetic anyons simultaneously, and then push the resulting fluxes and anyons around. First we will describe the condensation procedure and what is observable, and then say what to do with those observations.
+
+\subsection{Simultaneous electric and magnetic condensation}
+
+Consider five copies of the toric code, coupled as 
+\begin{align}
+	H = & - J\sum_v A_v^1A_v^2A_v^3 -J \sum_f B_f^1B_f^2B_f^3 \nonumber\\
+	&- J\sum_e (X_e^1X_e^2X_e^4 + X_e^1X_e^3X_e^5 + X_e^2X_e^3X_e^4X_e^5)/2 \nonumber\\
+	&- J\sum_e (Z_e^1Z_e^2Z_e^5 + Z_e^1Z_e^3Z_e^4 + Z_e^2Z_e^3Z_e^4Z_e^5)/2,
+\end{align}
+where, recall, $B = \prod X$ and $A = \prod Z$. As before, the third condensation term in each line is redundant. This Hamiltonian is chosen such that all terms commute and the resulting Hamiltonian only has a single logical toric code degree of freedom. 
+
+There are condensed, confined, and deconfined anyons in the model.
+Using $\sim$ to denote that two anyons are equivalent up to condensed composites, the condensed anyons are
+\begin{itemize}
+	\item $e_1e_2e_4\sim e_1e_3e_5 \sim e_2e_3e_4e_5 \sim 1$,
+	\item  $m_1m_2m_5 \sim m_1m_3m_4 \sim m_2m_3m_4m_5 \sim 1$,
+\end{itemize}
+the confined anyons are 
+\begin{itemize}
+	\item $e_1$, $e_2$, $e_3$, $e_4 \sim e_1e_2$, $e_5 \sim e_1e_3$,
+	\item $m_1$, $m_2$, $m_3$, $m_4\sim m_1m_3$, $m_5\sim m_1m_2$,
+\end{itemize}
+and the deconfined anyons are 
+\begin{itemize}
+	\item $e_1e_2e_3 \sim e_3e_4 \sim e_2e_5 \sim e_1e_4e_5$
+	\item $m_1m_2m_3 \sim m_3m_5 \sim m_2m_4 \sim m_1m_4m_5$.
+\end{itemize}
+The fact that there is only one type of deconfined anyon (up to condensation) means that there is a single logical toric code degree of freedom. 
+
+Fluxes correspond to condensed anyons, in the sense that each condensation term witnesses one type of flux. Flux also corresponds to confined anyons up to deconfined anyons, in the sense that at the end of every flux string lives a confined anyon, which is unique up to composition with a deconfined anyon. 
+
+As before, it is helpful to rewrite the Hamiltonian as a sum of commuting projectors, treating violations of the projectors as the observables that power the dynamics. Transforming the Hamiltonian while leaving it in the same phase, we arrive at 
+\begin{align}
+	H_\mathrm{sim} = & \phantom{+} \sum_v (\tilde{A}_v^1 + \tilde{A}_v^2 + \tilde{A}_v^3) + \sum_f (\tilde{B}_f^1 + \tilde{B}_f^2 + \tilde{B}_f^3) \nonumber\\
+	&+ \sum_e(F_e^1 + F_e^2 + F_e^3 + \tilde{F}_e^1 + \tilde{F}_e^2 + \tilde{F}_e^3),
+\end{align}
+where the anyon terms are 
+\begin{align}
+	\tilde{A}_v^1 = \frac{1-A_v^1A_v^4A_v^5}{2},\qquad \tilde{A}_v^2 = \frac{1-A_v^2A_v^4}{2}, \qquad \tilde{A}_v^3 = \frac{1-A_v^3A_v^5}{2}, \nonumber\\
+	\tilde{B}_f^1 = \frac{1-B_f^1B_f^4B_f^5}{2}, \qquad \tilde{B}_f^2 = \frac{1-B_f^2B_f^5}{2},\qquad \tilde{B}_f^3 = \frac{1-B_f^3B_f^4}{2}.
+\end{align}
+The flux terms are 
+\begin{align}
+	F_e^1 &= \frac{(1-Z^1Z^2Z^5)(1-Z^1Z^3Z^4)}{4}, \nonumber\\
+	F_e^2 &= \frac{(1-Z^1Z^2Z^5)(1-Z^2Z^3Z^4Z^5)}{4}, \nonumber\\
+	F_e^3 &= \frac{(1-Z^3Z^2Z^4)(1-Z^2Z^3Z^4Z^5)}{4},
+\end{align}
+with similar $\tilde{F}_e^i$ for the $X$ terms. We will refer to violations of $\tilde{A}_v^i$ as $e_i$ anyons, and violations of $F_e^i$ as type-$i$ flux.
+
+Thus, despite having started with five copies of toric code, we can label all of our observables as type-$i$ flux and $e_i$ and $m_i$ anyons with $i=1,2,3$.
+
+These are designed so that a string of $X_e^i$ violates only $F_e^i$ for $i\in 1, 2,3$. That means it creates type-$i$ flux along its length, and leaves $e_1$ anyons on its endpoints. On the other hand, a string of $X_e^4$ creates type-3 flux along its length and leaves $e_1$ and $e_2$ anyons on its endpoints. Normally we would say that $X^4$ creates $e_4$, but the condensation sets $e_4 \sim e_1e_2$.
+
+\subsection{Sliding dynamics}
+
+Finally, we are prepared to describe the dynamics. And, given the work of the previous subsection to label everything from 1 to 3, the description isn't difficult. In fact, we just apply the same dynamics as before! Slide type-$i$ anyons and flux in the $\hat{e}_i$ direction, for $i=1,2,3$. The $X^4$ and $X^5$ errors all get reinterpreted within the $i=1,2,3$ framework.
 
 \end{document}
