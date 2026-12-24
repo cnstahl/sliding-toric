@@ -31,3 +31,5 @@ analysis/chain2_mc
 *.blg
 *.fls
 *.fdb_latexmk
+data/torus_fail/*.bin
+bin/
