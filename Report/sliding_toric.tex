@@ -48,7 +48,7 @@ A triangular lattice would have the same symmetry but requires more types of dyn
 
 \section{The dynamics}
 
-There are lots of varieties of dynamics to consider. First, let's just consider 2-part dynamics, consisting of ``slide'' steps and ``cool'' steps. In the future we might want to instead consider dynamics wrt a nonreciprocal local energy, which can absorb both the slide and the cool into one function.
+There are lots of varieties of dynamics to consider. First, let's consider independent ``slide'' steps and ``cool'' steps. In the future we might want to instead consider dynamics wrt a nonreciprocal local energy, which can absorb both the slide and the cool into one function.
 
 \subsection{The bare dynamics}
 
@@ -58,9 +58,16 @@ Each face has three edges in the $-\hat{e}_i$ direction. A flux-slide step consi
 
 In the ``cool'' step, apply zero-temperature Glauber dynamics with respect to $H_\textrm{sim}$. On every edge there are $8=2^3$ possible states, and the edge state affects the energy of that edge and the two vertices around it. One edge-cool step consists of choosing one edge and then choosing between the lowest-energy of those 8 states with equal probability. On every face $f$ there are also 8 possible $B_f$ operators to apply (including the trivial one), and none of these affect the anyon configuration. One face-cool step consists of choosing one face randomly, and then choosing between the lowest-energy configurations that result from applying the various $B_f$ combinations, with equal probability. 
 
-The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_f=L^2$ faces. One time step consists of $v_a^0 N_v$ anyon-slide steps, $3 v_f^0 N_f$ flux-slide steps (with the 3 coming from the randomly chosen color), $N_e$ spin-cool steps, and $N_f$ face-cool steps, all interleaved, allowing us to tune the anyon velocity and flux velocity separately. 
+\begin{figure}
+	\centering
+	\includegraphics[width=.6\textwidth]{nucleation}
+	\caption{Nucleating a flux bubble from an inverted vertex. The initial vertex is frozen, so anyons run away. After nucleation, the flux can chase and catch up to the anyons.}
+	\label{fig:nucleation}
+\end{figure}
 
-(It turns out that one more dynamical move is necessary. Configurations exist where all three flux flavors are pointing out of a vertex in their negative directions, and then branch into )
+It turns out that one more dynamical move is necessary. A vertex where each flux leaves pointing in its negative direction is frozen but fragile, in the sense that each flux wants to leave the vertex but cannot. To make this vertex mobile, we include a nucleation move. A nucleation step consists of choosing a vertex $v$ and, if it is inverted in this sense, applying $B_f^i$ to the face in the $+\hat{e}_i$ direction, for each $i$. This is shown (microscopically) in Fig.~\ref{fig:nucleation}.
+
+The only tunable degree of freedom so far is the ``velocity,'' or the relative number of sliding steps for each cooling step. Let's say there are $N_e=3L^2$ edges, $N_v=2L^2$ vertices, and $N_f=L^2$ faces. One time step consists of $v_a^0 N_v$ anyon-slide and nucleation steps, $3 v_f^0 N_f$ flux-slide steps (with the 3 coming from the randomly chosen color), $N_e$ spin-cool steps, and $N_f$ face-cool steps, all interleaved, allowing us to tune the anyon velocity and flux velocity separately. 
 
 \subsection{The effective dynamics}
 
@@ -185,7 +192,7 @@ and the deconfined anyons are
 \end{itemize}
 The fact that there is only one type of deconfined anyon (up to condensation) means that there is a single logical toric code degree of freedom. 
 
-Fluxes correspond to condensed anyons, in the sense that each condensation term witnesses one type of flux. Flux also corresponds to confined anyons up to deconfined anyons, in the sense that at the end of every flux string lives a confined anyon, which is unique up to composition with a deconfined anyon. 
+Flux corresponds to confined anyons up to deconfined anyons, in the sense that at the end of every flux string lives a confined anyon, which is unique up to composition with a deconfined anyon. 
 
 As before, it is helpful to rewrite the Hamiltonian as a sum of commuting projectors, treating violations of the projectors as the observables that power the dynamics. Transforming the Hamiltonian while leaving it in the same phase, we arrive at 
 \begin{align}
@@ -201,16 +208,18 @@ The flux terms are
 \begin{align}
 	F_e^1 &= \frac{(1-Z^1Z^2Z^5)(1-Z^1Z^3Z^4)}{4}, \nonumber\\
 	F_e^2 &= \frac{(1-Z^1Z^2Z^5)(1-Z^2Z^3Z^4Z^5)}{4}, \nonumber\\
-	F_e^3 &= \frac{(1-Z^3Z^2Z^4)(1-Z^2Z^3Z^4Z^5)}{4},
+	F_e^3 &= \frac{(1-Z^1Z^3Z^4)(1-Z^2Z^3Z^4Z^5)}{4},
 \end{align}
 with similar $\tilde{F}_e^i$ for the $X$ terms. We will refer to violations of $\tilde{A}_v^i$ as $e_i$ anyons, and violations of $F_e^i$ as type-$i$ flux.
 
 Thus, despite having started with five copies of toric code, we can label all of our observables as type-$i$ flux and $e_i$ and $m_i$ anyons with $i=1,2,3$.
 
-These are designed so that a string of $X_e^i$ violates only $F_e^i$ for $i\in 1, 2,3$. That means it creates type-$i$ flux along its length, and leaves $e_1$ anyons on its endpoints. On the other hand, a string of $X_e^4$ creates type-3 flux along its length and leaves $e_1$ and $e_2$ anyons on its endpoints. Normally we would say that $X^4$ creates $e_4$, but the condensation sets $e_4 \sim e_1e_2$.
+These are designed so that a string of $X_e^i$ violates only $F_e^i$ for $i\in 1, 2,3$. That means it creates type-$i$ flux along its length, and leaves $e_i$ anyons on its endpoints. On the other hand, a string of $X_e^4$ creates type-3 flux along its length and leaves $e_1$ and $e_2$ anyons on its endpoints. Normally we would say that $X^4$ creates $e_4$, but the condensation sets $e_4 \sim e_1e_2$.
 
 \subsection{Sliding dynamics}
 
-Finally, we are prepared to describe the dynamics. And, given the work of the previous subsection to label everything from 1 to 3, the description isn't difficult. In fact, we just apply the same dynamics as before! Slide type-$i$ anyons and flux in the $\hat{e}_i$ direction, for $i=1,2,3$. The $X^4$ and $X^5$ errors all get reinterpreted within the $i=1,2,3$ framework.
+Finally, we are prepared to describe the dynamics. And, given the work of the previous subsection to label everything from 1 to 3, the description isn't difficult. In fact, we just apply the same dynamics as before! Slide type-$i$ anyons and flux in the $\hat{e}_i$ direction, for $i=1,2,3$. The $X^4$ and $X^5$ errors all get reinterpreted within the $i=1,2,3$ framework. The $e$ and $m$ sectors are independent, so the decoder factors into two copies of the decoder from the previous discussion.
+
+On the honeycomb lattice, the $e$ sector is also microscopically identical to the $e$ sector from before. The $m$ sector lives on the dual lattice, though, so it will be necessary to define microscopic rules to do all of the pushing. This shouldn't be too hard.
 
 \end{document}
