@@ -154,11 +154,41 @@ Now that we have a handle on the best values for $v_a^0$ and $v_f^0$, we can try
 
 \section{An offline decoder}
 
-Inspired by ``Local decoders for fault-tolerant quantum computation and translation-invariant stabilizer codes,'' I would expect that these dynamics will also have a threshold as an offline decoder. Maybe it would even be possible to prove the existence of a threshold, via a similar noise-clustering argument.
+Inspired by "Local decoders for fault-tolerant quantum computation and translation-invariant stabilizer codes," I would expect that the ability to remove arbitrarily large errors means that
+these dynamics will also have a threshold as an offline decoder. Maybe it would even be possible to prove the existence of a threshold, via a similar noise-clustering argument.
+
+In the meantime, we can test the ability of this decoder to effectively remove a finite density of errors. To do this, we initialize the system by applying each $X_e^i$ with probability $p$, then run the decoder until all anyons are gone. Then, we test the value of all $Z^i$ strings and count the decoding as a success if all strings are $+1$.\footnote{We could also use the more stringent condition that the product of the $Z$ strings around each handle of the torus is $+1$, which is the test of the logical operator itself. These conditions differ on states with leftover spanning flux. Since those states have large excitations, I think it makes sense to count them as failures.} 
+
+The raw data for logical failure rate vs $p$ are shown in Fig.~\ref{fig:threshold-raw}. They show a clear crossing in the curves, with performance improving with $L$ below the crossing and deteriorating with $L$ above the crossing. Zooming in on the crossing, we can extract approximate values for the threshold by fitting each $L$'s data to a quadratic and calculating the crossings of subsequent curves. The quadratic is not meant to capture the correct behavior of the decoder, but only to allow us to extract precise crossings. There is a small but measurable drift in the crossings, starting around $p=.066$ and approaching $p=.064$. That seems like a good threshold but Claude tells me that the toric code threshold for offline decoding on the honeycomb lattice is $p=.164$ instead of the square-lattice value of $p=.109$.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{threshold-raw}
+	\caption{Raw logical failure data. a) Failure at a wide range of $p$, showing a clear crossing. b) Data for large $L$ near $p_c$, with quadratic fits. c) Crossings between subsequent $L$ showing measurable but small drift. A $p_c$ of $\sim .064$ is pretty good!}
+	\label{fig:threshold-raw}
+\end{figure}
+
+We can also get $p_c$ from finite-size scaling. Figure~\ref{fig:threshold-fss}a shows the data collapse near $p_c$, with fitted values of $p_c=.0654$ and $\nu=1.65$. Is there anything useful to say about $\nu$? The other panels of Fig.~\ref{fig:threshold-fss} show the data collapse in a wider window, showing that the agreement remains good except at small $L$ below threshold, where some corrections to scaling kick in.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{threshold-fss}
+	\caption{Finite-size scaling for logical failure. a) Zoom in on near-threshold logical failure, with $p_c$ and $\nu$ fitted within this window and for large $L$. b) Logical failure on a larger window of $p$, showing that the FSS continues to be good outside of the fitted window, expect for corrections to scaling at small $L$ and $p<p_c$. c) The same data shown on a linear plot.}
+	\label{fig:threshold-fss}
+\end{figure}
+
+Finally, we can test how the decoder performs as a function of system size in Fig.~\ref{fig:decoder-performance}. I had assumed that the decoding time would scale as $T\sim \log(L)$ because that would be the size of the largest expected error, but that's not quite right.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{decoder-performance}
+	\caption{Performance of the decoder below threshold. a) Logical failure rate vs $L$. b) Fitted value of $\gamma$, which lie between the synchronous and asynchronous values found in ``Local decoders for fault-tolerant quantum computation...'' c) Mean decoding time vs $L$.}
+	\label{fig:decoder-performance}
+\end{figure}
 
 \section{Online performance}
 
-But I expect that they will not work well in the presence of real-time noise. One initial test for this would be to initialize a well-separated pair of deconfined anyons and then run noisy dynamics and see if the large error gets removed in linear time.
+But I expect that they will not work well in the presence of real-time noise. One initial test for this would be to initialize a well-separated pair of deconfined anyons and then run noisy dynamics and see if the large error gets removed in linear time. This is basically analogous to finding the erosion length in the sliding Ising paper.
 
 \section{Simultaneous magnetic decoding}
 
