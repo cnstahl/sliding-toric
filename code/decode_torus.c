@@ -32,6 +32,7 @@
 //   state is written to snapfile every snapdt time steps (and at the end):
 //   header int32 L; per frame: double t, uint8 st[3 L^2], uint8 q[2 L^2].
 // Pair mode (deconfined pair + continuous noise): see pair_mode below.
+// Steady mode (steady-state densities under continuous noise): see steady_mode below.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -308,8 +309,48 @@ static int pair_mode(int argc, char **argv) {
     return 0;
 }
 
+// steady [-bw] L va vf gamma tburn tmeas dts seed [toff]
+//   Steady state under continuous noise.  Clean start, then the dynamics with every X_e^i also applied
+//   at rate gamma (per edge per colour per time step, Poisson events interleaved as in pair mode).
+//   Every dts time steps after tburn, until tburn + tmeas, print one line
+//     t  rho_a  rho_f  n1 n2 n3  f1 f2 f3
+//   rho_a = anyon charges (all colours) per vertex, rho_f = fraction of edges carrying flux,
+//   n_i = number of e_i charges, f_i = number of type-i flux edges.
+//   Optional toff: the noise is switched off at t = toff (to test whether a state survives without noise).
+static int steady_mode(int argc, char **argv) {
+    if (argc >= 3 && !strcmp(argv[2], "-bw")) { BW = 1; argv++; argc--; }
+    if (argc < 10) { fprintf(stderr, "usage: decode_torus steady [-bw] L va vf gamma tburn tmeas dts seed\n"); return 1; }
+    int L = atoi(argv[2]); double va = atof(argv[3]), vf = atof(argv[4]), gam = atof(argv[5]);
+    double tburn = atof(argv[6]), tmeas = atof(argv[7]), dts = atof(argv[8]);
+    seed_rng(strtoull(argv[9], 0, 10));
+    double toff = argc > 10 ? atof(argv[10]) : 1e300;
+    if (L % 2) { fprintf(stderr, "L must be even\n"); return 1; }
+    setup(L); clear();
+    double R1 = NP, R2 = R1 + NE, R3 = R2 + 3 * vf * NP, R4 = R3 + va * NV;
+    double t = 0, tnext = tburn, tend = tburn + tmeas;
+    while (t < tend) {
+        double Rtot = R4 + (t < toff ? 3 * gam * NE : 0), dt = 1.0 / Rtot, u = unif() * Rtot;
+        if (u < R1) plaq_cool(randn(NP));
+        else if (u < R2) edge_cool(randn(NE));
+        else if (u < R3) flux_slide(randn(NP), randn(3));
+        else if (u < R4) anyon_slide(randn(NV));
+        else flip(randn(NE), 1 << randn(3));
+        t += dt;
+        if (t >= tnext) {
+            long n[3] = {0, 0, 0}, f[3] = {0, 0, 0}, nfl = 0;
+            for (int v = 0; v < NV; v++) for (int i = 0; i < 3; i++) n[i] += q[v] >> i & 1;
+            for (int e = 0; e < NE; e++) { int k = ftype(st[e]); if (k) { f[k - 1]++; nfl++; } }
+            printf("%.2f %.6g %.6g %ld %ld %ld %ld %ld %ld\n", t, (double)nany / NV, (double)nfl / NE,
+                   n[0], n[1], n[2], f[0], f[1], f[2]);
+            tnext += dts;
+        }
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) {
     if (argc >= 3 && !strcmp(argv[1], "test")) return selftest(atoi(argv[2]));
+    if (argc >= 2 && !strcmp(argv[1], "steady")) return steady_mode(argc, argv);
     if (argc >= 2 && !strcmp(argv[1], "resume")) return resume(argc, argv);
     if (argc >= 2 && !strcmp(argv[1], "pair")) return pair_mode(argc, argv);
     int QUIET = 0;
